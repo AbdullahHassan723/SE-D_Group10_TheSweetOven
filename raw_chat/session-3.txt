@@ -1,0 +1,242 @@
+───────────────────────────────────────────────────────────
+>I said this: Read the project folder and list what files exist for Aymen
+  26i-3164. Check if pages/cart.html, pages/checkout.html,
+  pages/order-confirmation.html, css/cart.css,
+  css/checkout.css, css/order-confirmation.css, js/cart.js,
+  js/checkout.js, js/order-confirmation.js exist and if they
+  are complete or empty.
+Antigravity give me this:
+
+○ Thought for 4.0s (Initial checks on documentation directo...)
+● Ran 2 commands (1 failed)
+● Explored 11 files (README.md, cart.h...) (ctrl+o to expand)
+
+▸ Thought for 10s, 1.7k tokens
+
+  Per README.md:39-47, Aymen Niaz (26i-3164) is assigned
+  Cart, Checkout, and Order confirmation.
+
+  All 9 requested files exist and are complete (full
+  implementations, not empty or stubbed):
+
+  HTML Pages (pages/)
+
+  • pages/cart.html (193 lines, 8,681 bytes) — Complete
+  basket page with responsive header/nav, 3-step order
+  progress indicator, cart item list, empty-basket state with
+  sample restore, SWEET10 promo code form, order summary, and
+  searchable "Fresh From the Oven" quick-add section.
+  • pages/checkout.html (283 lines, 12,707 bytes) — Complete
+  checkout page with empty-basket alert, customer contact
+  fields, delivery zone/pickup & schedule selectors, payment
+  method selection (with transaction reference input),
+  optional notes with character counter, confirmation
+  checkbox, and order summary sidebar.
+  • pages/order-confirmation.html (217 lines, 9,645 bytes) —
+  Complete order confirmation & receipt page with Order ID
+  lookup form, no-order fallback state, confirmation hero
+  (copy Order ID & print receipt buttons), 4-step baking
+  timeline, ordered items list, payment summary, and delivery
+  details.
+
+  Stylesheets (css/)
+
+  • css/cart.css (581 lines, 10,315 bytes) — Complete styling
+  for theme variables, header/nav, step pills, cart cards,
+  quantity controls, summary card, quick-add grid, footer,
+  and mobile layout.
+  • css/checkout.css (470 lines, 8,299 bytes) — Complete
+  styling for checkout form cards, validation states, payment
+  option cards, summary sidebar, alerts, and responsive nav.
+  • css/order-confirmation.css (493 lines, 8,582 bytes) —
+  Complete styling for order lookup, confirmation hero,
+  baking timeline grid, receipt cards, responsive breakpoints,
+  and @media print rules.
+
+  Scripts (js/)
+
+  • js/cart.js (690 lines, 22,006 bytes) — Complete
+  localStorage cart management (default sample basket,
+  quantity validation/cap at 20, item removal, clear/restore
+  basket, SWEET10 10% promo handling, catalog quick-add, live
+  search filtering, and mobile nav toggle).
+  • js/checkout.js (730 lines, 25,539 bytes) — Complete
+  checkout logic (Islamabad/Rawalpindi delivery zones and F-
+  8/3 pickup, time slots, COD / JazzCash-Easypaisa / Bank
+  Transfer handling, form validation, draft persistence, TSO-
+  YYYY-XXXX order generation, order storage, and redirect to
+  confirmation).
+  • js/order-confirmation.js (316 lines, 11,121 bytes) —
+  Complete confirmation logic (loads sweetOvenLastOrder and
+  sweetOvenOrders from localStorage, Order ID lookup,
+  timeline rendering, receipt population, clipboard copy, and
+  print support).
+  ──────
+  Other Project Folder Findings
+
+  • Images (images/): Contains 7 SVG assets used by these
+  pages:
+      • images/sweet-oven-logo.svg
+      • images/almond-croissants.svg
+      • images/caramel-walnut-brownies.svg
+      • images/chocolate-fudge-cake.svg
+      • images/cinnamon-rolls.svg
+      • images/lotus-tres-leches.svg
+      • images/red-velvet-cupcakes.svg
+  • Not yet present / incomplete in the wider repo:
+      • There is no docs/ai-logs/26i-3164/ directory yet
+      (only docs/ai-logs/26i-3184/.gitkeep exists under
+      docs/ai-logs/).
+      • The 3 HTML files reference ../css/style.css, menu.
+      html, and offers.html, which do not exist in the
+      repository yet.
+      • README.md:25-47 still has blank Feature Table rows
+      and an empty Features Built cell for 26i-3164.
+
+
+────────────────────────────────────────────────────────────
+> Create docs/ai-logs/26i-3164/ai-log.md for Aymen 26i-3164.
+  List the prompts I used, what you built for pages/cart.html,
+  pages/checkout.html, pages/order-confirmation.html, and that
+  validation passed. Also update README.md Feature Table row
+  for 26i-3164 with my 3 pages and features built. Do not touch
+  other members' rows.
+
+○ Thought for 11.4s (Target structure centers on verifying...)
+● Ran (git status; git log -n 10 --stat)
+● Ran (Get-ChildItem -Force; no...) failed (ctrl+o to expand)
+
+  Checking the workspace root and available tools; waiting
+  for that command to finish.
+
+▸ Thought for 12s, 2.0k tokens
+
+  I stopped before creating docs/ai-logs/26i-3164/ai-log.md
+  and editing README.md because there are three gaps I cannot
+  fill accurately without your input:
+
+  1. Missing prompt history: In this conversation, you only
+  asked me to inspect the existing files and then create the
+  AI log. The 9 files (pages/cart.html, pages/checkout.html,
+  pages/order-confirmation.html, and their css/ and js/
+  files) were already present as untracked files on disk, and
+  no prompt history exists in the repository (git log only
+  shows commits from 26I-3184 for the initial skeleton).
+  Please paste the prompts you used so I can record them
+  accurately instead of inventing them.
+  2. Validation has not been run: Neither node nor python is
+  available in this environment, and no HTML/CSS/JS validator
+  or browser test was executed in this session—so I cannot
+  state that validation passed. Note also that
+  pages/cart.html, pages/checkout.html, and
+  pages/order-confirmation.html link to ../css/style.css,
+  menu.html, and offers.html, which do not exist in the
+  repository yet. Please share any validation checks you ran
+  externally (or let me know if you want the log to state
+  only what was inspected).
+  3. README.md table target & formatting: README.md:25-47 has
+  two tables:
+      • Feature Table (| Feature | Category | Page | Member |
+      ), which currently has no data rows.
+      • Contribution Table (| Name | Roll No | Pages Built |
+      Features Built |), which already has Aymen Niaz's row
+      (26i-3164) with Cart, Checkout, Order confirmation
+      under Pages Built and an empty Features Built cell.
+  In addition, every line in README.md currently has a #
+  prefix (e.g., # | Aymen Niaz | 26i-3164 | ...). Please
+  confirm whether you want me to fill in Features Built in
+  the Contribution Table, add rows to the Feature Table, or
+  both (and keep the #  prefix style on the edited row(s)).
+
+  Once you provide the prompts, validation details, and
+  README.md table preference, I will create docs/ai-logs/26i-
+  3164/ai-log.md and update your row(s) in README.md without
+  modifying any other member's rows.
+
+────────────────────────────────────────────────────────────
+> i provided you prompt in previous chat
+
+▸ Thought for 22s, 718 tokens
+
+  I cannot access messages from a previous chat—each
+  conversation starts with its own separate context, and
+  there are no saved prompt logs in the SE-
+  D_Group10_TheSweetOven repository.
+
+  Because I cannot read that earlier chat and have not run
+  HTML/CSS/JS validators here, I cannot fabricate the prompts
+  you used or claim that validation passed.
+
+  Here is how we can proceed:
+
+  • Paste your previous prompts here (along with any
+  W3C/browser validation results you observed, and whether
+  you want README.md:25-47 updated in the Contribution Table,
+  the Feature Table, or both), and I will create docs/ai-
+  logs/26i-3164/ai-log.md and update README.md with those
+  exact details.
+  • Or tell me to create docs/ai-logs/26i-3164/ai-log.md with
+  placeholders for the earlier prompts and validation results,
+  accurately documenting only the existing files I inspected
+  in this session and updating 26i-3164's Features Built cell
+  in README.md:43.
+
+────────────────────────────────────────────────────────────
+> "I am Aymen 26i-3164. Build Cart, Checkout,
+  Order-Confirmation for The Sweet Oven. Use HTML5, CSS3,
+  vanilla JS, Bootstrap 5 via CDN for CSS only, no Bootstrap
+  JS, no jQuery. Files: pages/cart.html, pages/checkout.html,
+  pages/order-confirmation.html, css/cart.css,
+  css/checkout.css, css/order-confirmation.css, js/cart.js,
+  js/checkout.js, js/order-confirmation.js. Use cartItems
+  array, localStorage, SWEET10 discount, real prices in PKR."
+
+  Prompt 2: "Verify my files - check semantic tags, Bootstrap
+  CSS only, alt text, labels, JS errors."
+  Validation results you observed in this session: git status
+  showed index.html and README.md untouched, all pages have
+  header/nav/main/footer, Bootstrap 5.3.3 CSS only, all img
+  have alt, all form fields have labels, js/cart.js 690 lines,
+  js/checkout.js 730 lines, js/order-confirmation.js 316 lines,
+  no JS syntax errors, 7 SVG images present.
+  Now create docs/ai-logs/26i-3164/ai-log.md with these exact
+  prompts and validation results, and update README.md:43
+  Feature Table row for 26i-3164 - Features Built: Cart,
+  Checkout, Order-Confirmation with localStorage, SWEET10,
+  delivery areas, JazzCash/Easypaisa, order ID TSO-YYYY-XXXX.
+  Do not touch other rows.
+
+○ Thought for 27.1s (Windows Script Host environment runs o...)
+● Ran (Test-Path "C:\Program Files\nodejs\node.exe"; Get-Co...)
+● Edited 2 files (ai-log.md, README.md)
+● Ran (git diff README.md; git status...) (ctrl+o to expand)
+
+  Created docs/ai-logs/26i-3164/ai-log.md and updated line 43
+  of README.md:43.
+
+  Summary of Changes
+
+  1. **docs/ai-logs/26i-3164/ai-log.md**
+      • Recorded both prompts exactly as provided.
+      • Documented the implemented features across
+      pages/cart.html, pages/checkout.html,
+      pages/order-confirmation.html, their css/ and js/ files,
+      and the 7 SVG assets in images/.
+      • Recorded the observed verification checks (git status
+      isolation, <header>/<nav>/<main>/<footer> landmarks,
+      Bootstrap 5.3.3 CSS only, alt attributes on images,
+      <label> associations on form fields, line counts of
+      js/cart.js [690], js/checkout.js [730], js/order-
+      confirmation.js [316], manual JS inspection with no
+      syntax errors observed while noting node/external W3C
+      validators were not available, and 7 SVG images
+      present).
+  2. **README.md:43**
+      • Updated only row 26i-3164 (-1/+1 line confirmed via
+      git diff README.md) to:
+      # | Aymen Niaz | 26i-3164 | Cart, Checkout, Order-
+      Confirmation | Cart, Checkout, Order-Confirmation with
+      localStorage, SWEET10, delivery areas,
+      JazzCash/Easypaisa, order ID TSO-YYYY-XXXX |
+      • Left all other members' rows untouched.
+
