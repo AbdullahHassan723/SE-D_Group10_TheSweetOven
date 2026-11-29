@@ -116,12 +116,22 @@
     generous: 1.3
   };
 
+  const PACKAGE_MULTIPLIER = {
+    basic: 0.9,
+    standard: 1.0,
+    premium: 1.25
+  };
+
+  const DISCOUNT_RATE = 0.10;
+
   let formState = {
     guests: 20,
     occasion: 'birthday',
     style: 'standard',
+    packageType: 'standard',
     budget: '',
-    selectedIds: ['cake-fudge', 'cupcakes-redvelvet', 'brownies-caramel']
+    selectedIds: ['cake-fudge', 'cupcakes-redvelvet', 'brownies-caramel'],
+    discountApplied: false
   };
 
   function formatPKR(amount) {
@@ -233,10 +243,19 @@
 
     const rawGuests = guestInput ? guestInput.value.trim() : '';
     const guestsNum = Number(rawGuests);
+    let guestErrorMsg = '';
 
-    if (rawGuests === '' || isNaN(guestsNum) || !Number.isInteger(guestsNum) || guestsNum < 5 || guestsNum > 500) {
+    if (rawGuests === '' || isNaN(guestsNum)) {
+      guestErrorMsg = 'Please enter the number of guests (between 5 and 500).';
+    } else if (!Number.isInteger(guestsNum)) {
+      guestErrorMsg = 'Please enter a whole number of guests (no decimals).';
+    } else if (guestsNum < 5 || guestsNum > 500) {
+      guestErrorMsg = 'Guest count must be between 5 and 500.';
+    }
+
+    if (guestErrorMsg !== '') {
       if (guestError) {
-        guestError.textContent = 'Please enter a whole number of guests between 5 and 500.';
+        guestError.textContent = guestErrorMsg;
         guestError.classList.remove('d-none');
       }
       if (guestInput) guestInput.classList.add('is-invalid');
@@ -280,13 +299,14 @@
 
   function calculateBreakdown() {
     const multiplier = STYLE_MULTIPLIER[formState.style] || 1.0;
+    const packageMultiplier = PACKAGE_MULTIPLIER[formState.packageType] || 1.0;
     const selectedItems = PARTY_ITEMS.filter(function (item) {
       return formState.selectedIds.indexOf(item.id) !== -1;
     });
 
     // Share appetite across selected items so total portions match guest count sensibly
     const varietyFactor = selectedItems.length > 1 ? (1 / Math.sqrt(selectedItems.length)) * 1.15 : 1;
-    const effectiveGuests = formState.guests * multiplier * varietyFactor;
+    const effectiveGuests = formState.guests * multiplier * packageMultiplier * varietyFactor;
 
     return selectedItems.map(function (item) {
       const rawUnits = Math.ceil(effectiveGuests / item.servingsPerUnit);
@@ -310,6 +330,11 @@
     const perGuestEl = document.getElementById('perGuestPrice');
     const budgetRow = document.getElementById('budgetStatusRow');
     const budgetStatusText = document.getElementById('budgetStatusText');
+    const applyDiscountBtn = document.getElementById('applyDiscountBtn');
+    const discountBox = document.getElementById('discountAppliedBox');
+    const originalPriceEl = document.getElementById('originalPriceValue');
+    const discountAmountEl = document.getElementById('discountAmountValue');
+    const finalPriceEl = document.getElementById('finalPriceValue');
 
     const preset = OCCASION_PRESETS.find(function (p) { return p.id === formState.occasion; }) || OCCASION_PRESETS[0];
     if (occasionBadge) occasionBadge.textContent = preset.label;
@@ -317,6 +342,7 @@
     if (!validateInputs()) {
       if (emptyState) emptyState.classList.remove('d-none');
       if (resultsWrap) resultsWrap.classList.add('d-none');
+      if (discountBox) discountBox.classList.add('d-none');
       return null;
     }
 
@@ -345,14 +371,33 @@
       });
     }
 
-    const perGuest = totalCost / formState.guests;
+    const discountAmount = formState.discountApplied ? Math.round(totalCost * DISCOUNT_RATE) : 0;
+    const finalCost = totalCost - discountAmount;
+    const perGuest = finalCost / formState.guests;
+
     if (totalEl) totalEl.textContent = formatPKR(totalCost);
     if (perGuestEl) perGuestEl.textContent = formatPKR(perGuest);
+
+    if (discountBox) {
+      if (formState.discountApplied) {
+        discountBox.classList.remove('d-none');
+        if (originalPriceEl) originalPriceEl.textContent = formatPKR(totalCost);
+        if (discountAmountEl) discountAmountEl.textContent = '-' + formatPKR(discountAmount);
+        if (finalPriceEl) finalPriceEl.textContent = formatPKR(finalCost);
+      } else {
+        discountBox.classList.add('d-none');
+      }
+    }
+
+    if (applyDiscountBtn) {
+      applyDiscountBtn.disabled = formState.discountApplied;
+      applyDiscountBtn.textContent = formState.discountApplied ? 'Discount Applied' : 'Apply Discount';
+    }
 
     if (budgetRow && budgetStatusText) {
       if (formState.budget !== '') {
         const target = Number(formState.budget);
-        const diff = target - totalCost;
+        const diff = target - finalCost;
         budgetRow.classList.remove('d-none');
         budgetStatusText.className = diff >= 0 ? 'budget-ok' : 'budget-over';
         budgetStatusText.textContent = diff >= 0
@@ -363,7 +408,13 @@
       }
     }
 
-    return { breakdown: breakdown, totalCost: totalCost, perGuest: perGuest };
+    return {
+      breakdown: breakdown,
+      totalCost: totalCost,
+      discountAmount: discountAmount,
+      finalCost: finalCost,
+      perGuest: perGuest
+    };
   }
 
   function saveAndCalculate() {
@@ -410,8 +461,10 @@
           guests: plan.guests,
           occasion: plan.occasion,
           style: plan.style,
+          packageType: plan.packageType || 'standard',
           budget: plan.budget || '',
-          selectedIds: plan.selectedIds.slice()
+          selectedIds: plan.selectedIds.slice(),
+          discountApplied: Boolean(plan.discountApplied)
         };
         syncDomWithState();
         saveAndCalculate();
@@ -435,11 +488,13 @@
     const guestInput = document.getElementById('guestCount');
     const occasionSelect = document.getElementById('occasionSelect');
     const styleSelect = document.getElementById('servingStyle');
+    const packageSelect = document.getElementById('packageSelect');
     const budgetInput = document.getElementById('budgetTarget');
 
     if (guestInput) guestInput.value = formState.guests;
     if (occasionSelect) occasionSelect.value = formState.occasion;
     if (styleSelect) styleSelect.value = formState.style;
+    if (packageSelect) packageSelect.value = formState.packageType;
     if (budgetInput) budgetInput.value = formState.budget;
 
     renderItemCheckboxes();
@@ -451,7 +506,9 @@
       formState.guests = Number(saved.guests) >= 5 ? Number(saved.guests) : 20;
       formState.occasion = saved.occasion || 'birthday';
       formState.style = saved.style || 'standard';
+      formState.packageType = saved.packageType || 'standard';
       formState.budget = saved.budget || '';
+      formState.discountApplied = Boolean(saved.discountApplied);
       if (Array.isArray(saved.selectedIds)) {
         formState.selectedIds = saved.selectedIds;
       }
@@ -466,11 +523,13 @@
     const guestInput = document.getElementById('guestCount');
     const occasionSelect = document.getElementById('occasionSelect');
     const styleSelect = document.getElementById('servingStyle');
+    const packageSelect = document.getElementById('packageSelect');
     const budgetInput = document.getElementById('budgetTarget');
     const calcForm = document.getElementById('partyCalcForm');
     const selectRecommendedBtn = document.getElementById('selectRecommendedBtn');
     const clearItemsBtn = document.getElementById('clearItemsBtn');
     const resetCalcBtn = document.getElementById('resetCalcBtn');
+    const applyDiscountBtn = document.getElementById('applyDiscountBtn');
     const addEstimateBtn = document.getElementById('addEstimateToCartBtn');
     const savePlanForm = document.getElementById('savePlanForm');
     const clearPlansBtn = document.getElementById('clearPlansBtn');
@@ -488,6 +547,13 @@
     if (styleSelect) {
       styleSelect.addEventListener('change', function (e) {
         formState.style = e.target.value;
+        saveAndCalculate();
+      });
+    }
+
+    if (packageSelect) {
+      packageSelect.addEventListener('change', function (e) {
+        formState.packageType = e.target.value;
         saveAndCalculate();
       });
     }
@@ -525,12 +591,24 @@
           guests: 20,
           occasion: 'birthday',
           style: 'standard',
+          packageType: 'standard',
           budget: '',
-          selectedIds: ['cake-fudge', 'cupcakes-redvelvet', 'brownies-caramel']
+          selectedIds: ['cake-fudge', 'cupcakes-redvelvet', 'brownies-caramel'],
+          discountApplied: false
         };
         syncDomWithState();
         saveAndCalculate();
         showBanner('Calculator reset to default values.');
+      });
+    }
+
+    if (applyDiscountBtn) {
+      applyDiscountBtn.addEventListener('click', function () {
+        const result = saveAndCalculate();
+        if (!result) return;
+        formState.discountApplied = true;
+        saveAndCalculate();
+        showBanner('Discount Applied! You saved ' + formatPKR(Math.round(result.totalCost * DISCOUNT_RATE)) + ' (10% off).');
       });
     }
 
@@ -559,7 +637,7 @@
 
         writeStorage(STORAGE_KEYS.CART, safeCart);
         updateNavCartBadge();
-        showBanner('Added ' + result.breakdown.length + ' party items (' + formatPKR(result.totalCost) + ') to your basket.');
+        showBanner('Added ' + result.breakdown.length + ' party items (' + formatPKR(result.finalCost) + ') to your basket.');
       });
     }
 
@@ -594,9 +672,11 @@
           occasion: formState.occasion,
           occasionLabel: preset.label,
           style: formState.style,
+          packageType: formState.packageType,
           budget: formState.budget,
           selectedIds: formState.selectedIds.slice(),
-          totalCost: result.totalCost
+          discountApplied: formState.discountApplied,
+          totalCost: result.finalCost
         });
 
         writeStorage(STORAGE_KEYS.SAVED_PLANS, safePlans);
