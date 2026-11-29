@@ -242,6 +242,30 @@
     </div>
   </div>
 
+  <!-- Confirm Delivery Modal (Vanilla JS, accessible focus trap) -->
+  <div id="confirmDeliveryModal" class="orders-modal-backdrop d-none" role="dialog" aria-modal="true" aria-labelledby="deliveryModalTitle" hidden>
+    <div class="orders-modal-dialog orders-modal-sm card" role="document">
+      <div class="orders-modal-header">
+        <div>
+          <span class="orders-eyebrow mb-1">Confirm Delivery</span>
+          <h2 id="deliveryModalTitle" class="h4 mb-0">Order Received?</h2>
+        </div>
+        <button type="button" id="closeDeliveryModalBtn" class="modal-close-btn" aria-label="Close delivery confirmation">
+          &times;
+        </button>
+      </div>
+
+      <div class="orders-modal-body">
+        <p id="deliveryModalMessage" class="mb-0"></p>
+      </div>
+
+      <div class="orders-modal-footer">
+        <button type="button" id="cancelDeliveryModalBtn" class="btn btn-outline-bakery orders-mobile-full">Not Yet</button>
+        <button type="button" id="confirmDeliveryBtn" class="btn btn-receive-order orders-mobile-full">Yes, I Received It</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Shared Footer (pages/ folder version) -->
   <footer class="site-footer py-5 mt-auto">
     <div class="container">

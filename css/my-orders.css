@@ -415,6 +415,22 @@
   color: #FFFFFF;
 }
 
+/* Receive Order Button (WCAG AA contrast white on #198754) */
+.btn-receive-order {
+  background-color: #198754;
+  border: 2px solid #198754;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.btn-receive-order:hover,
+.btn-receive-order:focus,
+.btn-receive-order:active {
+  background-color: #146C43;
+  border-color: #146C43;
+  color: #FFFFFF;
+}
+
 /* Empty States */
 .empty-orders-card {
   border: 1.5px dashed #DFCBB7;
