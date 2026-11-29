@@ -1,0 +1,146 @@
+
+--- USER_EXPLICIT - USER_INPUT ---
+<USER_REQUEST>
+exit
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-27T11:45:50+05:00.
+</ADDITIONAL_METADATA>
+<USER_SETTINGS_CHANGE>
+The user changed setting `Model Selection` from None to Gemini 4 Hydrogen (High). No need to comment on this change if the user doesn't ask about it. If reporting what model you are, please use a human readable name instead of the exact string.
+</USER_SETTINGS_CHANGE>
+
+--- MODEL - GENERIC ---
+Created At: 2026-11-27T11:45:53+05:00
+Completed At: 2026-11-27T11:45:53+05:00
+Created At: 2026-11-27T11:45:53+05:00
+Completed At: 2026-11-27T11:45:53+05:00
+Showing lines 1-65 of 65
+1: ---
+2: name: antigravity-guide
+3: description: Provides a comprehensive guide, quick reference, and sitemap for Google Antigravity (AGY), including the Antigravity CLI (agy), Antigravity 2.0, Antigravity IDE, Python SDK, slash commands, keybindings, and customizations (skills, rules, MCP, sidecars). Activate this skill when the user asks questions about how to use, configure, or customize Antigravity, AGY, the agy CLI, the Antigravity IDE, or Antigravity 2.0.
+4: ---
+5: 
+6: # Google Antigravity (AGY) Guide & Sitemap
+7: 
+8: Google Antigravity is an AI-first development platform. Depending on which
+9: surface the user is asking about, you **MUST** read the corresponding
+10: subdocumentation in the `references/` directory of this skill:
+11: 
+12: ## 1. Surfaces Sitemap (Offline Subdocs)
+13: 
+14: -   **Antigravity CLI (`agy`)**: [references/cli.md](references/cli.md)
+15:     -   Pointers to the authoritative public CLI docs for slash commands,
+16:         features, settings, and best practices.
+17: -   **Antigravity IDE**: [references/ide.md](references/ide.md)
+18:     -   Covers the standalone AI-first IDE, sidebar chat panels, and inline code
+19:         lenses.
+20: -   **Antigravity 2.0**: [references/app.md](references/app.md)
+21:     -   Covers the parallel desktop application, left-hand sidebar, chat canvas,
+22:         and the HTML Auxiliary Pane (Subagents, Background Tasks, Artifacts,
+23:         Files Changed, Terminals).
+24: -   **Antigravity SDK**: [references/sdk.md](references/sdk.md)
+25:     -   Covers the public Python SDK
+26:         (https://github.com/google-antigravity/antigravity-sdk-python) for
+27:         programmatic agent leasing, orchestration APIs, and custom tool
+28:         exposing.
+29: 
+30: --------------------------------------------------------------------------------
+31: 
+32: ## 2. Smart Hybrid Retrieval: When to Fetch Live Docs
+33: 
+34: The offline subdocs provide excellent quick references. However, if the user
+35: asks for the latest updates, advanced Vertex AI integrations, or complex setups
+36: not covered here, you **MUST** dynamically fetch the live page from the official
+37: sitemap. Every docs page has a raw Markdown mirror at the same URL with `.md`
+38: appended, which is much smaller than the HTML page, so always fetch the `.md`
+39: URL for docs pages:
+40: 
+41: <!-- LINT.IfChange(sitemap) -->
+42: 
+43: -   **Index of all pages**: `https://antigravity.google/llms.txt` (lists every
+44:     docs page; append `.md` to a docs page URL to fetch it)
+45: -   **Getting Started**: `https://antigravity.google/docs/getting-started.md`
+46: -   **Skills**: `https://antigravity.google/docs/skills.md`
+47: -   **Rules**: `https://antigravity.google/docs/rules.md`
+48: -   **Hooks**: `https://antigravity.google/docs/hooks.md`
+49: -   **Plugins**: `https://antigravity.google/docs/plugins.md`
+50: -   **Sidecars**: `https://antigravity.google/docs/sidecars.md`
+51: -   **Model Context Protocol (MCP)**: `https://antigravity.google/docs/mcp.md`
+52: -   **Browser Automation & Testing**:
+53:     `https://antigravity.google/docs/ide/browser.md`
+54: -   **Agent Permissions & Security**:
+55:     `https://antigravity.google/docs/permissions.md`
+56: -   **Terminal Sandbox**: `https://antigravity.google/docs/sandbox.md`
+57: -   **Changelog & Release Notes**:
+58:     `https://antigravity.google/docs/changelog.md` (newest releases first under
+59:     each product heading: `## Antigravity App`, `## Antigravity CLI`,
+60:     `## IDE Extensions`, `## Antigravity SDK`, `## Antigravity IDE`). The file
+61:     is large, so search the saved content for the heading of the product the
+62:     user asked about and read only the first few releases under it.
+63: -   **Troubleshooting & Support**: `https://antigravity.google/support` (not a
+64:     docs page, so it has no `.md` mirror)
+65:     <!-- LINT.ThenChange(//depot/google3/third_party/gemini_coder/agent_ui_toolkit/dev/appVariant/externalCustomLinks.ts:custom_links) -->
+
+--- MODEL - GENERIC ---
+Created At: 2026-11-27T11:45:57+05:00
+Completed At: 2026-11-27T11:45:57+05:00
+Created At: 2026-11-27T11:45:57+05:00
+Completed At: 2026-11-27T11:45:57+05:00
+Showing lines 1-44 of 44
+1: # Antigravity CLI (`agy`) Reference
+2: 
+3: The Antigravity CLI (`agy`) is a lightweight, terminal-based interface for fast
+4: agent interaction. For full details, always consult the live public
+5: documentation:
+6: 
+7: -   **CLI Features & Subagents**: `https://antigravity.google/docs/features.md`
+8:     (see the `### Antigravity CLI` subsections)
+9: -   **CLI Best Practices**:
+10:     `https://antigravity.google/docs/cli/best-practices.md`
+11: -   **CLI Reference**: `https://antigravity.google/docs/cli/reference.md`
+12: 
+13: When the user asks about CLI specifics, **fetch the relevant page above** for
+14: authoritative, up-to-date information.
+15: 
+16: --------------------------------------------------------------------------------
+17: 
+18: ## 1. Getting Started
+19: 
+20: -   **Launch**: Run `agy` to start the CLI.
+21: -   **Authentication**: On first run, follow the on-screen prompts to
+22:     authenticate. See `https://antigravity.google/docs/cli/reference.md` for
+23:     details.
+24: -   **Exit**: `Ctrl+D Ctrl+D` (or `/exit` or `/quit`).
+25: 
+26: --------------------------------------------------------------------------------
+27: 
+28: ## 2. CLI Slash Commands
+29: 
+30: -   **CLI flags & subcommands**: Run `agy --help` to see all command-line flags
+31:     and subcommands.
+32: -   **Slash commands** (inside the TUI): Launch `agy` and run `/help` to see all
+33:     available slash commands.
+34: -   **Full reference**: Fetch
+35:     `https://antigravity.google/docs/cli/reference.md` for the authoritative
+36:     list of all slash commands and CLI options.
+37: 
+38: --------------------------------------------------------------------------------
+39: 
+40: ## 3. Configuration
+41: 
+42: The CLI is configured via **`~/.gemini/antigravity-cli/settings.json`**. For the
+43: full list of settings keys, types, and defaults, fetch the live docs:
+44: `https://antigravity.google/docs/cli/reference.md`
+
+--- SYSTEM - SYSTEM_MESSAGE ---
+The following is a <SYSTEM_MESSAGE> not actually sent by the user. It is provided by the system as important information to pay attention to.
+
+<SYSTEM_MESSAGE>
+Reminder: work efficiently. In this turn, issue in parallel every independent search, read and edit or write you need next. Never one call per turn; never repeat a search or re-read content you already know that hasn't changed. Working efficiently never means skipping checks to save turns; verify in one command after your last edit and don't re-run passing tests or diffs without new edits.
+</SYSTEM_MESSAGE>
+
+--- MODEL - PLANNER_RESPONSE ---
+To exit the Antigravity CLI (`agy`), use `/exit`, `/quit`, or press `Ctrl+D` twice (`Ctrl+D Ctrl+D`).
+
+Typing `exit` without a leading `/` is sent as a chat message rather than a CLI command.

@@ -1,0 +1,14 @@
+I said: 
+refine my current pages and made them more accurate . Don't add any new features
+keep my same file structure and components namez,do not rename fileimprove the quality of font color,padding and margins,make it fully responsive for mobile as well as for laptops,replcae dummy text with real bakery conteny
+
+I said: 
+───────────────────────────────────────────────────────────
+> refine my current pages and made them more accurate . Don't
+  add any new features
+  keep my same file structure and components namez,do not
+  rename fileimprove the quality of font color,padding and
+  margins,make it fully responsive for mobile as well as for
+  laptops,replcae dummy text with real bakery content 
+donot invent new designs
+also don't do anychanges in the pages of other members
