@@ -52,6 +52,21 @@
   border: 1px solid var(--color-border);
 }
 
+.discount-applied-box {
+  background-color: var(--color-pink-soft);
+  border: 1.5px solid var(--color-caramel);
+  color: var(--color-brown);
+}
+
+.discount-applied-title {
+  color: #1F6F3D;
+}
+
+.discount-savings {
+  color: #1F6F3D;
+  font-weight: 700;
+}
+
 .budget-ok {
   color: #1F6F3D;
 }
