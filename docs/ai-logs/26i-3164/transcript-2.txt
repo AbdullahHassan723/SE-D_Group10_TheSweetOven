@@ -1,0 +1,78 @@
+﻿
+I said: <USER_REQUEST>
+I am Aymen 26i-3164 . I am building Cart,Checkout,Order confirmation for "The Sweet Oven", a home bakery website.Read the project folder first and tell me what exists.
+now look at the rules:
+use only HTML5 , CSS3 and vanilla JavaScript . Use Bootstrap 5 via CDN for CSS only. Do not use Bootstrap's Javascript . Write all interaction in Vanilla JavaScript.No other frameworks,no jquery.
+Use Existing shared files: css/style.css and the shared header and footer from the shared layer.Donot edit other member's pages or the shared CSS.put my page styles in css/cart.css, css/checkout.css,css/order-confirmation.css.
+File names must be exactly : pages/cart.html,pages/checkout.html,pages/order-confirmation.html.
+Put JavaScript in js/cart.js,js/checkout.js,js/order-confirmation.js.Page content must be generated from JavaScript data arrays (caritems, deliveryAreas etc).in js/.
+Put images in images/. Use relatives links only.
+Use semantic tags (header,nav,main,footer),alt text on every image,labels on every form field.
+Realistic content only: real bakery item names and prices in PKR. No lorem ipsum.
+Handle edge cases: empty cart, invalid quantity, invalid input, no results.
+Save state with localStorage where it should survive a reload.
+Responsive: desktop and mobile, hamburger menu on small screens.
+Colours: cream #FFF8EE, brown #4A2C1D, caramel #B5601E, pink #F3B6C0.
+Build all 3 pages now:
+1. Cart: show items from cartItems array, qty +/- , remove, empty state, subtotal + SWEET10 discount.
+2. Checkout: Bootstrap CSS form, vanilla JS live validation, show total.
+3. Order-Confirmation: show order ID, summary and total from localStorage.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-27T20:40:23+05:00.
+</ADDITIONAL_METADATA>
+<USER_SETTINGS_CHANGE>
+The user changed setting `Model Selection` from None to Gemini 4 Hydrogen (High). No need to comment on this change if the user doesn't ask about it. If reporting what model you are, please use a human readable name instead of the exact string.
+</USER_SETTINGS_CHANGE>
+
+Antigravity replied: Running git status and syntax checks on the created JavaScript files.
+
+Antigravity replied: ### What Existed in the Project Folder
+
+Before adding any files, the repository (`i263164` branch) contained:
+- [index.html](file:///C:/Users/hp/Documents/SE-D_Group10_TheSweetOven/index.html) â€” a 16-line placeholder HTML skeleton with empty `<header>`, `<nav>`, `<main>`, and `<footer>` tags.
+- [README.md](file:///C:/Users/hp/Documents/SE-D_Group10_TheSweetOven/README.md) â€” theme, links, and group contribution table.
+- Empty placeholder directories containing only `.gitkeep` files: `css/`, `images/`, `js/`, `pages/`, `docs/ai-logs/26i-3184/`, `docs/feedback-photos/`, and `docs/prototype-photos/`.
+
+> **Note on Shared Files:** `css/style.css` and shared header/footer files do not exist yet in the repository. Following your rule not to edit shared CSS or other members' pages, all three pages link `../css/style.css` ahead of their page-specific stylesheets and include self-contained theme styles (`#FFF8EE`, `#4A2C1D`, `#B5601E`, `#F3B6C0`) plus semantic `<header>`, `<nav>`, `<main>`, and `<footer>` with a Vanilla JS mobile hamburger toggle so they work standalone right now.
+
+---
+
+### Files Created
+
+#### Pages
+- [cart.html](file:///C:/Users/hp/Documents/SE-D_Group10_TheSweetOven/pages/cart.html)
+- [checkout.html](file:///C:/Users/hp/Documents/SE-D_Group10_TheSweetOven/pages/checkout.html)
+- [order-confirmation.html](file:///C:/Users/hp/Documents/SE-D_Group10_TheSweetOven/pages/order-confirmation.html)
+
+#### Stylesheets (Bootstrap 5 CSS CDN only â€” no Bootstrap JS)
+- [cart.css](file:///C:/Users/hp/Documents/SE-D_Group10_TheSweetOven/css/cart.css)
+- [checkout.css](file:///C:/Users/hp/Documents/SE-D_Group10_TheSweetOven/css/checkout.css)
+- [order-confirmation.css](file:///C:/Users/hp/Documents/SE-D_Group10_TheSweetOven/css/order-confirmation.css)
+
+#### Vanilla JavaScript & Data Arrays
+- [cart.js](file:///C:/Users/hp/Documents/SE-D_Group10_TheSweetOven/js/cart.js) â€” generates basket items from `defaultCartItems` and the "Fresh From the Oven" shelf from `bakeryCatalog`, manages `+` / `-` / direct quantity input (clamped 1â€“20 with inline error messages for invalid values), item removal, empty-cart state with "Restore Sample Basket", search filtering with a "no results" state, `SWEET10` (10% discount) promo validation, and `localStorage` persistence (`sweetOvenCart`, `sweetOvenCartInitialized`, `sweetOvenPromo`).
+- [checkout.js](file:///C:/Users/hp/Documents/SE-D_Group10_TheSweetOven/js/checkout.js) â€” populates delivery options from `deliveryAreas` (Islamabad/Rawalpindi sectors + F-8/3 kitchen pickup with PKR fees), `deliverySlots`, and `paymentMethods` (Cash on Delivery, JazzCash/Easypaisa, Bank Transfer). Implements live Vanilla JS validation on customer contact, Pakistani mobile number format, delivery date (no past dates), address (optional for pickup), transaction reference for digital payments, and terms checkbox. Saves draft inputs (`sweetOvenCheckoutDraft`), reads cart/promo from `localStorage`, generates a `TSO-YYYY-XXXX` order ID, saves `sweetOvenLastOrder` and `sweetOvenOrders`, clears the cart, and redirects to confirmation.
+- [order-confirmation.js](file:///C:/Users/hp/Documents/SE-D_Group10_TheSweetOven/js/order-confirmation.js) â€” loads `sweetOvenLastOrder` from `localStorage`, renders the `bakingStages` timeline, itemized order summary, `SWEET10` discount, delivery fee, and grand total in PKR, plus Copy Order ID, Print Receipt (`@media print`), an empty/missing-order fallback, and Order ID lookup across `sweetOvenOrders` with a "no results" state.
+
+#### Local Bakery SVG Images
+- [sweet-oven-logo.svg](file:///C:/Users/hp/Documents/SE-D_Group10_TheSweetOven/images/sweet-oven-logo.svg)
+- [chocolate-fudge-cake.svg](file:///C:/Users/hp/Documents/SE-D_Group10_TheSweetOven/images/chocolate-fudge-cake.svg)
+- [lotus-tres-leches.svg](file:///C:/Users/hp/Documents/SE-D_Group10_TheSweetOven/images/lotus-tres-leches.svg)
+- [cinnamon-rolls.svg](file:///C:/Users/hp/Documents/SE-D_Group10_TheSweetOven/images/cinnamon-rolls.svg)
+- [red-velvet-cupcakes.svg](file:///C:/Users/hp/Documents/SE-D_Group10_TheSweetOven/images/red-velvet-cupcakes.svg)
+- [caramel-walnut-brownies.svg](file:///C:/Users/hp/Documents/SE-D_Group10_TheSweetOven/images/caramel-walnut-brownies.svg)
+- [almond-croissants.svg](file:///C:/Users/hp/Documents/SE-D_Group10_TheSweetOven/images/almond-croissants.svg)
+
+---
+
+### Verification Summary
+
+- `git status --short` confirmed [index.html](file:///C:/Users/hp/Documents/SE-D_Group10_TheSweetOven/index.html), [README.md](file:///C:/Users/hp/Documents/SE-D_Group10_TheSweetOven/README.md), and existing directories were left untouched.
+- A PowerShell validation script verified across all 3 HTML pages and 3 JS files:
+  - Semantic `<header>`, `<nav>`, `<main>`, and `<footer>` tags are present on all 3 pages.
+  - Bootstrap 5.3.3 CSS CDN is included, with no Bootstrap JS and no jQuery referenced.
+  - Every `<img>` has non-empty `alt` text and resolves to an existing relative file in `images/`.
+  - All static form fields in the HTML have matching `<label for="...">` elements (and dynamic inputs in `cart.js` / `checkout.js` attach matching `for`/`id` labels).
+  - Brace/parenthesis balance checks passed for `js/cart.js`, `js/checkout.js`, and `js/order-confirmation.js` (`node` and `python` were unavailable in this environment, so interactive browser testing should be done by opening [cart.html](file:///C:/Users/hp/Documents/SE-D_Group10_TheSweetOven/pages/cart.html) in a browser).
+
