@@ -1,0 +1,2 @@
+I said: 
+"Remove sample cart functionality from cart page completely. Delete Restore Sample Basket button, SAMPLE_CART constant, loadSampleCart function, and its event listener. Keep only empty cart state with message 'Your oven basket is empty' and Browse Menu button. Real website should not show sample data. Keep min order Rs 500 as fixed before."

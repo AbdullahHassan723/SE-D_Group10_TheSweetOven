@@ -1,0 +1,6 @@
+I said: 
+exit
+
+Antigravity replied: To exit the Antigravity CLI (`agy`), use `/exit`, `/quit`, or press `Ctrl+D` twice (`Ctrl+D Ctrl+D`).
+
+Typing `exit` without a leading `/` is sent as a chat message rather than a CLI command.
