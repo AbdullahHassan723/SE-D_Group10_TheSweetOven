@@ -277,3 +277,10 @@
   padding: 0.35rem 0.9rem;
   border-radius: 999px;
 }
+
+@media (max-width: 767.98px) {
+  .account-actions-row .btn {
+    width: 100%;
+    flex-basis: 100%;
+  }
+}
