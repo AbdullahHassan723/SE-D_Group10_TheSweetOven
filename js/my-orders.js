@@ -23,7 +23,8 @@
     searchQuery: "",
     selectedOrderId: "",
     activeModalOrderId: "",
-    pendingCancelOrderId: ""
+    pendingCancelOrderId: "",
+    pendingDeliveryOrderId: ""
   };
 
   var activeModalEl = null;
@@ -332,6 +333,12 @@
     var keepOrderBtn = document.getElementById("keepOrderBtn");
     var confirmCancelOrderBtn = document.getElementById("confirmCancelOrderBtn");
 
+    var confirmDeliveryModal = document.getElementById("confirmDeliveryModal");
+    var deliveryModalMessage = document.getElementById("deliveryModalMessage");
+    var closeDeliveryModalBtn = document.getElementById("closeDeliveryModalBtn");
+    var cancelDeliveryModalBtn = document.getElementById("cancelDeliveryModalBtn");
+    var confirmDeliveryBtn = document.getElementById("confirmDeliveryBtn");
+
     function showFeedback(message, type, showCartLink) {
       ordersFeedback.textContent = "";
       ordersFeedback.className = "orders-feedback mb-4 " + (type === "error" ? "is-error" : "is-success");
@@ -552,6 +559,26 @@
 
         actionsRow.appendChild(detailsBtn);
         actionsRow.appendChild(reorderBtn);
+
+        if (status === "Delivered") {
+          var reviewBtn = document.createElement("a");
+          reviewBtn.href = "reviews.html";
+          reviewBtn.className = "btn btn-outline-bakery btn-sm";
+          reviewBtn.textContent = "Write a review";
+          reviewBtn.setAttribute("aria-label", "Write a review for order " + formatOrderNumber(orderId));
+          actionsRow.appendChild(reviewBtn);
+        }
+
+        if (status === "Pending" || status === "On the way") {
+          var receiveBtn = document.createElement("button");
+          receiveBtn.type = "button";
+          receiveBtn.className = "btn btn-receive-order btn-sm";
+          receiveBtn.textContent = "I received my order";
+          receiveBtn.setAttribute("data-action", "receive");
+          receiveBtn.setAttribute("data-order-id", orderId);
+          receiveBtn.setAttribute("aria-label", "Confirm receipt for order " + formatOrderNumber(orderId));
+          actionsRow.appendChild(receiveBtn);
+        }
 
         if (status === "Pending") {
           var cancelBtn = document.createElement("button");
@@ -850,6 +877,61 @@
       }
     }
 
+    function openDeliveryModal(orderId, triggerEl) {
+      var order = findUserOrderById(orderId);
+      var status = order ? getOrderStatus(order) : "";
+      if (!order || (status !== "Pending" && status !== "On the way")) return;
+
+      state.pendingDeliveryOrderId = orderId;
+      deliveryModalMessage.textContent =
+        "Confirm that you received order " + formatOrderNumber(orderId) + "? This updates its status to Delivered so you can review your items.";
+      openModal(confirmDeliveryModal, triggerEl);
+    }
+
+    function confirmDeliveryOrder() {
+      var orderId = state.pendingDeliveryOrderId;
+      if (!orderId) return;
+
+      var allOrders = loadAllOrders();
+      var updated = false;
+      var targetEmail = normalizeEmail(state.user && state.user.email);
+
+      for (var i = 0; i < allOrders.length; i += 1) {
+        if (getOrderId(allOrders[i]) === orderId && getOrderEmail(allOrders[i]) === targetEmail) {
+          allOrders[i].status = "Delivered";
+          updated = true;
+          break;
+        }
+      }
+
+      if (!updated || !saveAllOrders(allOrders)) {
+        closeActiveModal();
+        showFeedback("Unable to update this order in browser storage.", "error", false);
+        return;
+      }
+
+      // Sync sweetOvenLastOrder if it points to the delivered order
+      var lastOrder = safeParseJSON(safeGetItem(LAST_ORDER_KEY), null);
+      if (lastOrder && typeof lastOrder === "object" && getOrderId(lastOrder) === orderId) {
+        lastOrder.status = "Delivered";
+        safeSetItem(LAST_ORDER_KEY, JSON.stringify(lastOrder));
+      }
+
+      state.pendingDeliveryOrderId = "";
+      state.userOrders = loadUserOrders(state.user.email);
+      closeActiveModal();
+      renderOrdersList();
+      showFeedback("Order marked as delivered. You can now review it.", "success", false);
+
+      var updatedReviewBtn = ordersList.querySelector('.order-card[data-order-id="' + orderId.replace(/"/g, '\\"') + '"] a[href="reviews.html"]');
+      if (updatedReviewBtn) {
+        updatedReviewBtn.focus();
+      } else {
+        ordersFeedback.setAttribute("tabindex", "-1");
+        ordersFeedback.focus();
+      }
+    }
+
     function renderAuthGate() {
       var auth = window.SweetOvenAuth;
       state.user = auth && typeof auth.getCurrentUser === "function" ? auth.getCurrentUser() : null;
@@ -924,6 +1006,8 @@
           openDetailsModal(orderId, actionBtn);
         } else if (action === "reorder") {
           reorderOrder(orderId);
+        } else if (action === "receive") {
+          openDeliveryModal(orderId, actionBtn);
         } else if (action === "cancel") {
           openCancelModal(orderId, actionBtn);
         }
@@ -963,7 +1047,11 @@
     keepOrderBtn.addEventListener("click", closeActiveModal);
     confirmCancelOrderBtn.addEventListener("click", confirmCancelOrder);
 
-    [orderDetailsModal, cancelOrderModal].forEach(function (modalEl) {
+    closeDeliveryModalBtn.addEventListener("click", closeActiveModal);
+    cancelDeliveryModalBtn.addEventListener("click", closeActiveModal);
+    confirmDeliveryBtn.addEventListener("click", confirmDeliveryOrder);
+
+    [orderDetailsModal, cancelOrderModal, confirmDeliveryModal].forEach(function (modalEl) {
       modalEl.addEventListener("click", function (event) {
         if (event.target === modalEl) {
           closeActiveModal();
