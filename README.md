@@ -1,60 +1,62 @@
-# \# The Sweet Oven
+# The Sweet Oven
 
-# 
+A home bakery website for weekly orders and custom cakes.
+Theme #20: Home bakery (Food) | Section SE-D, Group 10
 
-# A home bakery website for weekly orders and custom cakes.
+## Links
+- Live Website: Later
+- Google Form: https://docs.google.com/forms/d/e/1FAIpQLSfHdvmuI-X9LfqqO_VnDnyPmGKcxHLCjewSGOrbPpNPJMNehg/viewform?usp=header
+- GitHub Repository: https://github.com/AbdullahHassan723/SE-D_Group10_TheSweetOven
 
-# 
+## Technologies
+HTML5, CSS3, vanilla JavaScript, Bootstrap 5.3.3 (CSS only). Built with Antigravity CLI.
+Deployed with GitHub Pages from the main branch.
 
-# \## Theme
+## Feature Table
+| Feature | Category | Page | Member |
+|---------|----------|------|--------|
+| Best Sellers from an Array | Data and Display | Home | Muhammad Abdullah Hassan |
+| Contact form with validation | Forms and Input | Contact and delivery | Muhammad Abdullah Hassan |
+| Remembered Visit | State and Memory | Home | Muhammad Abdullah Hassan |
+| Best-Sellers Carousel | Interaction | Home | Muhammad Abdullah Hassan |
+| Delivery fee by area | Logic and Calculation | Contact and delivery | Muhammad Abdullah Hassan |
+| Hamburger Menu, Focus States | Responsiveness and Accessibility | All pages | Muhammad Abdullah Hassan |
+| Menu with filter, sort, and search | Data and Display | Menu | Muhammad Abdullah Shahid |
+| Cake request form | Forms and Input | Custom cake request | Muhammad Abdullah Shahid |
+| Recently viewed items | State and Memory | Item details | Muhammad Abdullah Shahid |
+| Detail Modal and Allergen tab | Interaction | Item details | Muhammad Abdullah Shahid |
+| Cake quote by cake specifications (flavour, size, etc.) | Logic and Calculation | Custom cake request | Muhammad Abdullah Shahid |
+| Grid reflows to one column | Responsiveness and Accessibility | Menu | Muhammad Abdullah Shahid |
+| Cart lines from stored data | Data and Display | Cart | Aymen Niaz |
+| Checkout validation | Forms and Input | Checkout | Aymen Niaz |
+| Cart saved in localStorage | State and Memory | Cart | Aymen Niaz |
+| Quantity buttons, Remove, Confirm buttons | Interaction | Cart, Checkout | Aymen Niaz |
+| Totals and Discount Code | Logic and Calculation | Cart, Checkout | Aymen Niaz |
+| Mobile-friendly checkout | Responsiveness and Accessibility | Checkout | Aymen Niaz |
+| Offers from an Array | Data and Display | Offers and combos | Noor Maryam Altaf |
+| Party order form | Forms and Input | Party calculator | Noor Maryam Altaf |
+| Saved quote | State and Memory | Party calculator | Noor Maryam Altaf |
+| FAQ accordion | Interaction | FAQ | Noor Maryam Altaf |
+| Party pack by serving | Logic and Calculation | Party calculator | Noor Maryam Altaf |
+| Keyboard operable accordion | Responsiveness and Accessibility | FAQ | Noor Maryam Altaf |
+| Orders and Reviews display | Data and Display | My orders, Reviews | Muhammad Umair |
+| Sign up with password strength meter | Forms and Input | Login and signup | Muhammad Umair |
+| Order history | State and Memory | My orders | Muhammad Umair |
+| Ratings | Interaction | Reviews | Muhammad Umair |
+| Average rating and Loyalty points | Logic and Calculation | Reviews, My orders | Muhammad Umair |
+| Labelled fields and Good contrast | Responsiveness and Accessibility | Login and signup | Muhammad Umair |
 
-# Theme #20: Home bakery
+## Contribution Table
+| Name | Roll No | Pages Built | Features Built |
+|------|---------|-------------|----------------|
+| Muhammad Abdullah Hassan | 26I-3184 | Home, About the baker, Contact and delivery | Best sellers from an array, contact form validation, remembered visit, best-sellers carousel, delivery fee by area, hamburger menu, focus states |
+| Muhammad Abdullah Shahid | 26I-3211 | Menu, Item details, Custom cake request | Menu filter/sort/search, cake request form, recently viewed items, detail modal and allergen tab, cake quote calculator, one-column grid reflow |
+| Aymen Niaz | 26I-3164 | Cart, Checkout, Order confirmation | Cart from stored data, checkout validation, localStorage cart, quantity/remove/confirm buttons, totals and discount code, mobile-friendly checkout |
+| Noor Maryam Altaf | 26I-3207 | Offers and combos, Party calculator, FAQ | Offers from an array, party order form, saved quote, FAQ accordion, party pack by serving, keyboard-operable accordion |
+| Muhammad Umair | 26I-3190 | Login and signup, My orders, Reviews | Orders and reviews display, signup with password strength meter, order history, ratings, average rating and loyalty points, labelled fields and good contrast |
 
-# 
+## Image Disclosure
+The logo and illustrations on this website were created with Antigravity CLI.
 
-# \## Links
-
-# \- Live Website: \[add after deployment]
-
-# \- Google Form: https://docs.google.com/forms/d/e/1FAIpQLSfHdvmuI-X9LfqqO\_VnDnyPmGKcxHLCjewSGOrbPpNPJMNehg/viewform?usp=header
-
-# \- GitHub Repository: https://github.com/AbdullahHassan723/SE-D\_Group10\_TheSweetOven
-
-# 
-
-# \## Feature Table
-
-# | Feature | Category | Page | Member |
-
-# |---------|----------|------|--------|
-
-# | Shopping Cart, Quantity Controls, Promo Code (`SWEET10`), PKR 1,000 Minimum Order, Catalog Search, `localStorage` State | Cart & Calculations | `pages/cart.html` | Aymen Niaz (`26i-3164`) |
-
-# | Delivery Zones & Time Slots, Payment Methods (COD, JazzCash/Easypaisa, IBFT), Form & Minimum Order Validation, Draft Persistence | Checkout & Validation | `pages/checkout.html` | Aymen Niaz (`26i-3164`) |
-
-# | Order ID (`TSO-YYYY-XXXX`) Receipt, Saved Order Lookup, 4-Stage Baking Timeline, Print & Copy Receipt, Vanilla JS Mobile Nav | Order Confirmation | `pages/order-confirmation.html` | Aymen Niaz (`26i-3164`) |
-
-# | Menu with Category Filter Chips (All, Cakes, Cupcakes, Custom), Live Search & Sort, Quick-View Modal with Allergen Tabs, Dynamic Rendering, `localStorage` State | Data & Display | `pages/menu.html` | Abdullah Shahid (`26i-3211`) |
-
-# | Soft Peach Showcase Box, Quantity Stepper (`- 1 +`), Full Allergen/Nutrition Modal, "You Might Also Like" Recommendations, Recently Viewed Items in `localStorage` | State & Memory | `pages/item-details.html` | Abdullah Shahid (`26i-3211`) |
-
-# | 5-Step Custom Cake Process Flow Diagram, Reference Design Upload/Dropzone & Preset Selector, Live PKR Quote Calculator by Size & Flavor, Cake Message, Auto-Save Draft | Forms & Calculations | `pages/custom-cake.html` | Abdullah Shahid (`26i-3211`) |
-
-# 
-
-# \## Contribution Table
-
-# | Name | Roll No | Pages Built | Features Built |
-
-# |------|---------|-------------|----------------|
-
-# | Abdullah Hassan | 26I-3184 | Home, About the baker, Contact and delivery | |
-
-# | Abdullah Shahid | 26i-3211 | Menu, Item details, Custom cake request | Menu (Filter, Sort, Search, Details Modal, Allergen Tabs), Item Details (Peach box, Stepper, Recommendations, Recently Viewed Items), Custom Cake (5-step process flow, Image upload, Live PKR quote by size & flavour, Cake message), vanilla JS mobile nav, localStorage persistence |
-
-# | Aymen Niaz | 26i-3164 | Cart, Checkout, Order-Confirmation | Cart, Checkout, Order-Confirmation with shared styles.css/header/footer, vanilla JS mobile nav, PKR 1,000 minimum order, localStorage, SWEET10, delivery areas, JazzCash/Easypaisa/IBFT, order ID TSO-YYYY-XXXX |
-
-# | Noor Maryam | 26i-3207 | Offers and combos, Party calculator, FAQ | |
-
-# | Muhammad Umair | 26i-3190 | Login and signup, My orders, Reviews | |
-
+## Project Structure
+index.html, pages/, css/, js/, images/, docs/ (report, prototype photos, feedback photos, AI logs)
