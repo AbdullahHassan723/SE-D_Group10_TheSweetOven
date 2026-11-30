@@ -20,7 +20,7 @@
     />
 
     <!-- Shared Custom Stylesheet (loaded AFTER Bootstrap) -->
-    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="../css/style.css" />
 
     <!-- Page-Specific Stylesheet -->
     <link rel="stylesheet" href="../css/my-orders.css" />
@@ -32,7 +32,7 @@
     <!-- Shared Header (pages/ folder version) -->
     <header class="site-header sticky-top">
       <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
-        <div class="container">
+        <div class="container-fluid px-3 px-lg-4">
           <!-- Brand logo and name -->
           <a class="navbar-brand" href="../index.html">
             <img
@@ -68,20 +68,33 @@
                 <a class="nav-link" href="menu.html">Menu</a>
               </li>
               <li class="nav-item">
-                <a
-                  class="nav-link active"
-                  aria-current="page"
-                  href="offers.html"
-                  >Offers</a
-                >
+                <a class="nav-link" href="offers.html">Offers</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="party-calculator.html"
-                  >Party Calculator</a
-                >
+                <a class="nav-link" href="custom-cake.html">Custom Cake</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="reviews.html">Reviews</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="party-calculator.html">Party Calculator</a>
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="faq.html">FAQ</a>
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link active"
+                  aria-current="page"
+                  href="my-orders.html"
+                  >My Orders</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="about.html">About</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="contact.html">Contact</a>
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="login.html">Login</a>
@@ -410,102 +423,7 @@
             Close
           </button>
         </div>
-
-        <!-- Feedback banner for Reorder / Cancel / Errors -->
-        <div id="ordersFeedback" class="orders-feedback d-none mb-4" role="status" aria-live="polite"></div>
-
-        <!-- Filters & Order Number Search -->
-        <section class="card orders-toolbar-card p-3 p-md-4 mb-4" aria-label="Filter and search orders">
-          <div class="row g-3 align-items-end">
-            <div class="col-12 col-lg-8">
-              <span class="toolbar-label d-block mb-2">Filter by Status</span>
-              <div id="statusFilterGroup" class="filter-pills-wrap" role="group" aria-label="Order status filters">
-                <button type="button" class="filter-pill-btn is-active" data-status="All" aria-pressed="true">All</button>
-                <button type="button" class="filter-pill-btn" data-status="Pending" aria-pressed="false">Pending</button>
-                <button type="button" class="filter-pill-btn" data-status="On the way" aria-pressed="false">On the way</button>
-                <button type="button" class="filter-pill-btn" data-status="Delivered" aria-pressed="false">Delivered</button>
-                <button type="button" class="filter-pill-btn" data-status="Cancelled" aria-pressed="false">Cancelled</button>
-              </div>
-            </div>
-
-            <div class="col-12 col-lg-4">
-              <label for="orderSearchInput" class="form-label mb-1">Search by Order Number</label>
-              <div class="search-input-group">
-                <input
-                  type="search"
-                  id="orderSearchInput"
-                  class="form-control"
-                  placeholder="e.g. TSO-2026-4821 or 1021"
-                  autocomplete="off"
-                >
-                <button type="button" id="clearSearchBtn" class="btn btn-outline-bakery btn-sm d-none">Clear</button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Main Layout: Mobile = Loyalty above List; Desktop = List Left, Loyalty Right -->
-        <div class="row g-4 align-items-start">
-          <!-- Loyalty Card (Right on Desktop, Above List on Mobile) -->
-          <div class="col-12 col-lg-4 order-1 order-lg-2">
-            <aside class="card loyalty-card p-4" aria-labelledby="loyaltyCardHeading">
-              <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
-                <div>
-                  <span class="loyalty-eyebrow">Bakery Rewards</span>
-                  <h2 id="loyaltyCardHeading" class="h4 mt-1 mb-0">Loyalty Status</h2>
-                </div>
-                <span class="loyalty-member-pill">Member</span>
-              </div>
-
-              <div class="loyalty-points-box mb-3">
-                <p id="loyaltyPointsText" class="loyalty-points-value mb-1">Loyalty 0 pts</p>
-                <p id="loyaltyMemberInfo" class="small text-muted-bakery mb-0"></p>
-              </div>
-
-              <div class="loyalty-selected-box mb-3">
-                <span class="small text-muted-bakery d-block">Selected Order</span>
-                <strong id="loyaltySelectedLabel" class="d-block">No order selected</strong>
-              </div>
-
-              <div class="d-flex flex-column flex-sm-row flex-lg-column gap-2">
-                <button type="button" id="loyaltyReorderBtn" class="btn btn-bakery orders-mobile-full" disabled>
-                  Reorder
-                </button>
-                <button type="button" id="loyaltyDetailsBtn" class="btn btn-outline-bakery orders-mobile-full" disabled>
-                  Details
-                </button>
-              </div>
-            </aside>
-          </div>
-
-          <!-- Order List Column (Left on Desktop, Below Loyalty on Mobile) -->
-          <div class="col-12 col-lg-8 order-2 order-lg-1">
-            <!-- Empty state when the user has zero orders -->
-            <div id="noOrdersState" class="card empty-orders-card text-center p-4 p-md-5 d-none">
-              <img src="../images/chocolate-fudge-cake.svg" alt="The Sweet Oven chocolate fudge cake" class="empty-orders-img mx-auto mb-3" width="130" height="98">
-              <h2 class="h4 mb-2">No orders yet</h2>
-              <p class="text-muted-bakery mb-4">When you place an order at The Sweet Oven, it will appear here.</p>
-              <div class="d-flex justify-content-center">
-                <a href="menu.html" class="btn btn-bakery orders-mobile-full">Browse Menu</a>
-              </div>
-            </div>
-
-            <!-- Empty state when filter or search has no matches -->
-            <div id="noFilterResultsState" class="card empty-orders-card text-center p-4 p-md-5 d-none" role="status" aria-live="polite">
-              <h2 class="h4 mb-2">No orders found for this filter</h2>
-              <p class="text-muted-bakery mb-4">Try switching to All orders or clearing your order number search.</p>
-              <div class="d-flex justify-content-center">
-                <button type="button" id="resetFiltersBtn" class="btn btn-outline-bakery orders-mobile-full">
-                  Show All Orders
-                </button>
-              </div>
-            </div>
-
-            <!-- Dynamic Order Cards List -->
-            <div id="ordersList" class="orders-list" aria-label="Your placed orders"></div>
-          </div>
-        </div>
-      </section>
+      </div>
     </div>
 
     <!-- Cancel Confirmation Modal (Vanilla JS, accessible focus trap) -->
@@ -635,11 +553,18 @@
           <div class="col-md-4">
             <h2 class="footer-heading">Quick Links</h2>
             <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+              <li><a href="../index.html">Home</a></li>
+              <li><a href="menu.html">Menu</a></li>
+              <li><a href="offers.html">Offers</a></li>
+              <li><a href="custom-cake.html">Custom Cake</a></li>
+              <li><a href="reviews.html">Reviews</a></li>
+              <li><a href="party-calculator.html">Party Calculator</a></li>
+              <li><a href="faq.html">FAQ</a></li>
+              <li><a href="my-orders.html">My Orders</a></li>
               <li><a href="about.html">About</a></li>
               <li><a href="contact.html">Contact</a></li>
-              <li><a href="faq.html">FAQ</a></li>
-              <li><a href="reviews.html">Reviews</a></li>
-              <li><a href="my-orders.html">My orders</a></li>
+              <li><a href="login.html">Login</a></li>
+              <li><a href="cart.html">Cart</a></li>
             </ul>
           </div>
         </div>
@@ -653,9 +578,8 @@
     </footer>
 
     <!-- Shared Site Script & Auth Helper -->
-    <script src="../js/main.js"></script>
+    <script src="../js/site-nav.js"></script>
     <script src="../js/auth.js"></script>
-    <!-- Page-Specific Orders Script -->
     <script src="../js/my-orders.js"></script>
   </body>
 </html>

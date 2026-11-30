@@ -20,7 +20,7 @@
     />
 
     <!-- Shared Custom Stylesheet (loaded AFTER Bootstrap) -->
-    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="../css/style.css" />
 
     <!-- Page-Specific Stylesheet -->
     <link rel="stylesheet" href="../css/menu.css" />
@@ -32,7 +32,7 @@
     <!-- Shared Header (pages/ folder version) -->
     <header class="site-header sticky-top">
       <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
-        <div class="container">
+        <div class="container-fluid px-3 px-lg-4">
           <a class="navbar-brand" href="../index.html">
             <img
               src="../images/logo.svg"
@@ -62,23 +62,36 @@
                 <a class="nav-link" href="../index.html">Home</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="menu.html">Menu</a>
-              </li>
-              <li class="nav-item">
                 <a
                   class="nav-link active"
                   aria-current="page"
-                  href="offers.html"
-                  >Offers</a
+                  href="menu.html"
+                  >Menu</a
                 >
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="party-calculator.html"
-                  >Party Calculator</a
-                >
+                <a class="nav-link" href="offers.html">Offers</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="custom-cake.html">Custom Cake</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="reviews.html">Reviews</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="party-calculator.html">Party Calculator</a>
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="faq.html">FAQ</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="my-orders.html">My Orders</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="about.html">About</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="contact.html">Contact</a>
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="login.html">Login</a>
@@ -465,11 +478,18 @@
           <div class="col-md-4">
             <h2 class="footer-heading">Quick Links</h2>
             <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+              <li><a href="../index.html">Home</a></li>
+              <li><a href="menu.html">Menu</a></li>
+              <li><a href="offers.html">Offers</a></li>
+              <li><a href="custom-cake.html">Custom Cake</a></li>
+              <li><a href="reviews.html">Reviews</a></li>
+              <li><a href="party-calculator.html">Party Calculator</a></li>
+              <li><a href="faq.html">FAQ</a></li>
+              <li><a href="my-orders.html">My Orders</a></li>
               <li><a href="about.html">About</a></li>
               <li><a href="contact.html">Contact</a></li>
-              <li><a href="faq.html">FAQ</a></li>
-              <li><a href="reviews.html">Reviews</a></li>
-              <li><a href="my-orders.html">My orders</a></li>
+              <li><a href="login.html">Login</a></li>
+              <li><a href="cart.html">Cart</a></li>
             </ul>
           </div>
         </div>
@@ -482,6 +502,8 @@
       </div>
     </footer>
 
+    <script src="../js/site-nav.js"></script>
+    <script src="../js/auth.js"></script>
     <script src="../js/bakery-data.js"></script>
     <script src="../js/bakery-shared.js"></script>
     <script src="../js/menu.js"></script>

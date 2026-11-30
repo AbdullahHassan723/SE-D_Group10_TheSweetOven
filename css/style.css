@@ -149,7 +149,9 @@ textarea:focus-visible,
 .site-header .nav-link {
   color: var(--color-brown);
   font-weight: 700;
-  padding: 0.5rem 0.9rem;
+  padding: 0.45rem 0.65rem;
+  font-size: 0.95rem;
+  white-space: nowrap;
   border-radius: var(--radius-sm);
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -176,6 +178,38 @@ textarea:focus-visible,
 .site-header .nav-link-cart[aria-current="page"] {
   background-color: var(--color-caramel-dark);
   color: #FFFFFF;
+}
+
+/* Header Logged-In Status ("Hi, <name> | Logout") */
+.site-header .nav-auth-status {
+  color: var(--color-brown);
+  font-weight: 700;
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-pink);
+  border-radius: var(--radius-sm);
+  padding: 0.4rem 0.75rem;
+}
+
+.nav-auth-logout-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0.1rem 0.25rem;
+  color: var(--color-caramel);
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  border-radius: 0.25rem;
+}
+
+.nav-auth-logout-btn:hover {
+  color: var(--color-brown);
+}
+
+.nav-auth-logout-btn:focus-visible {
+  outline: 3px solid var(--color-caramel);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(243, 182, 192, 0.55);
 }
 
 /* Mobile hamburger button styling */

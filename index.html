@@ -31,7 +31,7 @@
     <!-- Shared Header (root folder version) -->
     <header class="site-header sticky-top">
       <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
-        <div class="container">
+        <div class="container-fluid px-3 px-lg-4">
           <a class="navbar-brand" href="index.html">
             <img
               src="images/logo.svg"
@@ -58,32 +58,47 @@
               class="navbar-nav ms-auto align-items-lg-center gap-lg-2 mt-3 mt-lg-0"
             >
               <li class="nav-item">
-                <a class="nav-link" href="../index.html">Home</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="menu.html">Menu</a>
-              </li>
-              <li class="nav-item">
                 <a
                   class="nav-link active"
                   aria-current="page"
-                  href="offers.html"
-                  >Offers</a
+                  href="index.html"
+                  >Home</a
                 >
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="party-calculator.html"
+                <a class="nav-link" href="pages/menu.html">Menu</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="pages/offers.html">Offers</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="pages/custom-cake.html">Custom Cake</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="pages/reviews.html">Reviews</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="pages/party-calculator.html"
                   >Party Calculator</a
                 >
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="faq.html">FAQ</a>
+                <a class="nav-link" href="pages/faq.html">FAQ</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link" href="login.html">Login</a>
+                <a class="nav-link" href="pages/my-orders.html">My Orders</a>
               </li>
               <li class="nav-item">
-                <a class="nav-link nav-link-cart" href="cart.html"
+                <a class="nav-link" href="pages/about.html">About</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="pages/contact.html">Contact</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="pages/login.html">Login</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link nav-link-cart" href="pages/cart.html"
                   >Cart
                   <span
                     id="navCartCount"
@@ -500,11 +515,18 @@
           <div class="col-md-4">
             <h2 class="footer-heading">Quick Links</h2>
             <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="pages/menu.html">Menu</a></li>
+              <li><a href="pages/offers.html">Offers</a></li>
+              <li><a href="pages/custom-cake.html">Custom Cake</a></li>
+              <li><a href="pages/reviews.html">Reviews</a></li>
+              <li><a href="pages/party-calculator.html">Party Calculator</a></li>
+              <li><a href="pages/faq.html">FAQ</a></li>
+              <li><a href="pages/my-orders.html">My Orders</a></li>
               <li><a href="pages/about.html">About</a></li>
               <li><a href="pages/contact.html">Contact</a></li>
-              <li><a href="pages/faq.html">FAQ</a></li>
-              <li><a href="pages/reviews.html">Reviews</a></li>
-              <li><a href="pages/my-orders.html">My orders</a></li>
+              <li><a href="pages/login.html">Login</a></li>
+              <li><a href="pages/cart.html">Cart</a></li>
             </ul>
           </div>
         </div>
@@ -513,14 +535,12 @@
 
         <div class="text-center footer-copyright">
           <small>&copy; 2026 The Sweet Oven. All rights reserved.</small>
-          <p class="small text-white-50 mt-1 mb-0">
-            Logo and illustrations created with Antigravity.
-          </p>
         </div>
       </div>
     </footer>
 
-    <script src="js/nav.js"></script>
+    <script src="js/site-nav.js"></script>
+    <script src="js/auth.js"></script>
     <script src="js/home.js"></script>
   </body>
 </html>
