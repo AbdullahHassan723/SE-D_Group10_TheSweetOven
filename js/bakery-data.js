@@ -648,7 +648,7 @@
     if (!Number.isFinite(num)) {
       num = 0;
     }
-    return "Rs. " + Math.round(num).toLocaleString("en-PK");
+    return "PKR " + Math.round(num).toLocaleString("en-PK");
   }
 
   function formatReviews(count) {

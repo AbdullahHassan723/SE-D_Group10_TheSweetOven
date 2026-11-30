@@ -107,7 +107,7 @@
   }
 
   function updateNavCartBadge() {
-    const badge = document.getElementById('navCartBadge');
+    const badge = document.getElementById('navCartCount') || document.getElementById('navCartBadge');
     if (!badge) return;
     const cart = readStorage(STORAGE_KEYS.CART, []);
     const totalQty = Array.isArray(cart)

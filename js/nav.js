@@ -1,11 +1,35 @@
 /**
  * The Sweet Oven - Shared Vanilla JS Navigation
- * Handles mobile hamburger menu toggle without Bootstrap JS.
+ * Handles mobile hamburger menu toggle without Bootstrap JS,
+ * and synchronizes the header cart count badge across all pages.
  */
 (function () {
   'use strict';
 
+  function syncNavCartCount() {
+    const cartBadge = document.getElementById('navCartCount') || document.getElementById('navCartBadge');
+    if (!cartBadge) {
+      return;
+    }
+    try {
+      const raw = localStorage.getItem('sweetOvenCart');
+      const items = raw ? JSON.parse(raw) : [];
+      const count = Array.isArray(items)
+        ? items.reduce(function (sum, item) {
+            const qty = Number(item && item.quantity);
+            return sum + (Number.isFinite(qty) && qty > 0 ? qty : 0);
+          }, 0)
+        : 0;
+      cartBadge.textContent = String(count);
+      cartBadge.setAttribute('aria-label', count + ' items in cart');
+    } catch (e) {
+      cartBadge.textContent = '0';
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
+    syncNavCartCount();
+
     const toggleBtn = document.querySelector('.navbar-toggler');
     const navCollapse = document.getElementById('mainNavbar');
 
@@ -37,4 +61,7 @@
       }
     });
   });
+
+  window.SweetOvenNav = window.SweetOvenNav || {};
+  window.SweetOvenNav.updateCartBadge = syncNavCartCount;
 })();

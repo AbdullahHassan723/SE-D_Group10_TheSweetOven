@@ -1,13 +1,11 @@
 /**
  * Shared vanilla JavaScript for navigation toggle (no Bootstrap JS),
- * safe localStorage helpers, light/cozy theme toggle, and live basket badge sync.
+ * safe localStorage helpers, and live basket badge sync.
  */
 (function () {
   "use strict";
 
   var CART_STORAGE_KEY = "sweetOvenCart";
-  var THEME_STORAGE_KEY = "sweetOvenTheme";
-  var memoryTheme = "light";
 
   function safeGetStorage(key) {
     try {
@@ -39,53 +37,6 @@
     } catch (error) {
       return false;
     }
-  }
-
-  function getTheme() {
-    var saved = safeGetStorage(THEME_STORAGE_KEY);
-    if (saved === "cozy" || saved === "light") {
-      memoryTheme = saved;
-      return saved;
-    }
-    return document.documentElement.getAttribute("data-theme") === "cozy" ? "cozy" : memoryTheme;
-  }
-
-  function applyTheme(theme) {
-    var normalized = theme === "cozy" ? "cozy" : "light";
-    memoryTheme = normalized;
-
-    if (normalized === "cozy") {
-      document.documentElement.setAttribute("data-theme", "cozy");
-    } else {
-      document.documentElement.removeAttribute("data-theme");
-    }
-
-    safeSetStorage(THEME_STORAGE_KEY, normalized);
-
-    var toggleBtn = document.getElementById("themeToggleBtn");
-    if (toggleBtn) {
-      var isCozy = normalized === "cozy";
-      toggleBtn.setAttribute("aria-pressed", String(isCozy));
-      toggleBtn.setAttribute(
-        "aria-label",
-        isCozy ? "Switch to light cream theme" : "Switch to cozy dark theme"
-      );
-      toggleBtn.textContent = isCozy ? "Light Theme" : "Cozy Theme";
-    }
-  }
-
-  function initThemeToggle() {
-    var toggleBtn = document.getElementById("themeToggleBtn");
-    applyTheme(getTheme());
-
-    if (!toggleBtn) {
-      return;
-    }
-
-    toggleBtn.addEventListener("click", function () {
-      var nextTheme = getTheme() === "cozy" ? "light" : "cozy";
-      applyTheme(nextTheme);
-    });
   }
 
   function initNavbarToggle() {
@@ -142,7 +93,7 @@
   }
 
   function updateNavCartBadge() {
-    var badge = document.getElementById("navCartCount");
+    var badge = document.getElementById("navCartCount") || document.getElementById("navCartBadge");
     if (!badge) {
       return;
     }
@@ -152,7 +103,6 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    initThemeToggle();
     initNavbarToggle();
     updateNavCartBadge();
   });
@@ -162,8 +112,6 @@
     updateCartBadge: updateNavCartBadge,
     safeGetStorage: safeGetStorage,
     safeSetStorage: safeSetStorage,
-    safeRemoveStorage: safeRemoveStorage,
-    getTheme: getTheme,
-    setTheme: applyTheme
+    safeRemoveStorage: safeRemoveStorage
   };
 })();

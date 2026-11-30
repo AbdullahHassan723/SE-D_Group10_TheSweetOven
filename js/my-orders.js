@@ -65,7 +65,7 @@
   function formatRs(amount) {
     var num = Number(amount);
     if (!Number.isFinite(num)) num = 0;
-    return "Rs " + Math.round(num).toLocaleString("en-PK");
+    return "PKR " + Math.round(num).toLocaleString("en-PK");
   }
 
   function formatOrderNumber(orderId) {
@@ -814,7 +814,7 @@
         addPricingRow(promoLabel, "- " + formatRs(pricing.discount), false);
       }
       if (pricing.hasDelivery) {
-        addPricingRow("Delivery Charge", pricing.deliveryFee === 0 ? "Free (Rs 0)" : formatRs(pricing.deliveryFee), false);
+        addPricingRow("Delivery Charge", pricing.deliveryFee === 0 ? "Free (PKR 0)" : formatRs(pricing.deliveryFee), false);
       }
       addPricingRow("Calculated Total", formatRs(pricing.total), true);
 
