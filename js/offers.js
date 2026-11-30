@@ -174,7 +174,7 @@
   }
 
   function updateNavCartBadge() {
-    const badge = document.getElementById('navCartBadge');
+    const badge = document.getElementById('navCartCount') || document.getElementById('navCartBadge');
     if (!badge) return;
     const cart = getCartItems();
     const totalQty = cart.reduce(function (sum, item) {
@@ -283,9 +283,12 @@
       cart.push({
         id: offer.id,
         name: offer.title,
+        category: 'Offers & Deals',
+        weight: offer.serves || 'Combo Pack',
         price: offer.offerPrice,
         quantity: 1,
         image: offer.image,
+        alt: offer.alt || offer.title,
         type: 'combo'
       });
     }

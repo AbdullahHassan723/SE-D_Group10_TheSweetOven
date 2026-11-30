@@ -137,28 +137,28 @@
   box-shadow: 0 0 0 4px rgba(243, 182, 192, 0.65);
 }
 
-/* Green Login Button */
+/* Login Button (Matches brand caramel palette) */
 .btn-login-green {
-  background-color: #198754;
-  border: 2px solid #198754;
+  background-color: var(--color-caramel, #B5601E);
+  border: 2px solid var(--color-caramel, #B5601E);
   color: #FFFFFF;
   font-weight: 700;
   padding: 0.65rem 1.25rem;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-sm, 0.5rem);
 }
 
 .btn-login-green:hover,
 .btn-login-green:focus {
-  background-color: #146C43;
-  border-color: #146C43;
+  background-color: var(--color-caramel-dark, #8F4812);
+  border-color: var(--color-caramel-dark, #8F4812);
   color: #FFFFFF;
 }
 
 .btn-login-green:disabled {
-  background-color: #5C9E7E;
-  border-color: #5C9E7E;
+  background-color: #B5601E;
+  border-color: #B5601E;
   color: #FFFFFF;
-  opacity: 0.85;
+  opacity: 0.65;
 }
 
 /* Forgot Password Link & Panel */

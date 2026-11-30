@@ -1,100 +1,647 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Customer Reviews | The Sweet Oven</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Reviews | The Sweet Oven</title>
 
-  <!-- Google Fonts: Playfair Display (headings) & Nunito (body) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Playfair Display (headings) & Nunito (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
 
-  <!-- Bootstrap 5.3.3 CSS via CDN (CSS only, no Bootstrap JS) -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap 5.3.3 CSS via CDN (CSS only, no Bootstrap JS) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
 
-  <!-- Shared Custom Stylesheet (loaded AFTER Bootstrap) -->
-  <link rel="stylesheet" href="../css/styles.css">
+    <!-- Shared Custom Stylesheet (loaded AFTER Bootstrap) -->
+    <link rel="stylesheet" href="../css/styles.css" />
 
-  <!-- Page-Specific Stylesheet -->
-  <link rel="stylesheet" href="../css/reviews.css">
-</head>
-<body>
-  <!-- Accessibility skip link -->
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+    <!-- Page-Specific Stylesheet -->
+    <link rel="stylesheet" href="../css/reviews.css" />
+  </head>
+  <body>
+    <!-- Accessibility skip link -->
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Shared Header (pages/ folder version) -->
-  <header class="site-header sticky-top">
-    <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+    <!-- Shared Header (pages/ folder version) -->
+    <header class="site-header sticky-top">
+      <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
+        <div class="container">
+          <!-- Brand logo and name -->
+          <a class="navbar-brand" href="../index.html">
+            <img
+              src="../images/logo.svg"
+              alt="The Sweet Oven logo"
+              class="brand-logo"
+              width="42"
+              height="42"
+            />
+            <span>The Sweet Oven</span>
+          </a>
+
+          <!-- Mobile hamburger toggle button -->
+          <button
+            class="navbar-toggler"
+            type="button"
+            aria-controls="mainNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <!-- Collapsible navigation links -->
+          <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul
+              class="navbar-nav ms-auto align-items-lg-center gap-lg-2 mt-3 mt-lg-0"
+            >
+              <li class="nav-item">
+                <a class="nav-link" href="../index.html">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="menu.html">Menu</a>
+              </li>
+              <li class="nav-item">
+                <a
+                  class="nav-link active"
+                  aria-current="page"
+                  href="offers.html"
+                  >Offers</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="party-calculator.html"
+                  >Party Calculator</a
+                >
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="faq.html">FAQ</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="login.html">Login</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link nav-link-cart" href="cart.html"
+                  >Cart
+                  <span
+                    id="navCartCount"
+                    class="badge badge-pink rounded-pill ms-1"
+                    >0</span
+                  ></a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content" class="py-4 py-md-5 reviews-main">
       <div class="container">
-        <!-- Brand logo and name -->
-        <a class="navbar-brand" href="../index.html">
-          <img src="../images/logo.svg" alt="The Sweet Oven logo" class="brand-logo" width="42" height="42">
-          <span>The Sweet Oven</span>
-        </a>
+        <!-- Page Hero / Dynamic Rating Heading & View Actions -->
+        <section
+          class="card reviews-hero-card p-4 p-md-5 mb-4"
+          aria-labelledby="reviewsMainHeading"
+        >
+          <div class="row g-4 align-items-center">
+            <div class="col-12 col-lg-7">
+              <span class="reviews-eyebrow mb-2">Customer Feedback</span>
+              <h1 id="reviewsMainHeading" class="mb-2">Customer Reviews</h1>
+              <p id="reviewsHeroSubtitle" class="text-muted-bakery mb-3">
+                No reviews yet. Be the first to share your experience.
+              </p>
+              <div
+                class="reviews-hero-actions"
+                role="group"
+                aria-label="Reviews quick actions"
+              >
+                <button
+                  type="button"
+                  id="showAllReviewsBtn"
+                  class="btn btn-bakery reviews-mobile-full"
+                >
+                  All Reviews
+                </button>
+                <button
+                  type="button"
+                  id="jumpToWriteBtn"
+                  class="btn btn-outline-bakery reviews-mobile-full"
+                >
+                  Write a review
+                </button>
+              </div>
+            </div>
 
-        <!-- Mobile hamburger toggle button -->
-        <button class="navbar-toggler" type="button" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button>
+            <!-- Star Distribution Breakdown (rendered dynamically by js/reviews.js) -->
+            <div class="col-12 col-lg-5">
+              <div class="rating-breakdown-box">
+                <div
+                  class="d-flex align-items-center justify-content-between mb-2"
+                >
+                  <h2 class="h5 mb-0">Rating Breakdown</h2>
+                  <span
+                    id="averageBadge"
+                    class="badge badge-pink rounded-pill px-3 py-1 d-none"
+                  ></span>
+                </div>
+                <div
+                  id="ratingBarsContainer"
+                  class="rating-bars-list"
+                  aria-label="Rating distribution from 5 stars to 1 star"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </section>
 
-        <!-- Collapsible navigation links -->
-        <div class="collapse navbar-collapse" id="mainNavbar">
-          <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2 mt-3 mt-lg-0">
-            <li class="nav-item">
-              <a class="nav-link" href="../index.html">Home</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="menu.html">Menu</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="offers.html">Offers</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="login.html">Login</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link nav-link-cart" href="cart.html">
-                Cart <span class="badge badge-pink rounded-pill ms-1" id="navCartCount">0</span>
-              </a>
-            </li>
-          </ul>
+        <!-- Global Feedback Banner (thank-you / edit / delete / error notifications) -->
+        <div
+          id="reviewsFeedback"
+          class="reviews-feedback d-none mb-4"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+        <!-- Desktop: Left = Review List (order-1), Right = Review Form (order-2). Mobile: Single column with Form below List -->
+        <div class="row g-4 align-items-start">
+          <!-- Left Column: Filters, Search & Review Cards -->
+          <section
+            id="reviewsListSection"
+            class="col-12 col-lg-7 order-1"
+            aria-labelledby="reviewsListHeading"
+          >
+            <h2 id="reviewsListHeading" class="visually-hidden">
+              All Customer Reviews
+            </h2>
+
+            <!-- Filter, Sort & Search Toolbar (hidden when there are zero reviews) -->
+            <div
+              id="reviewsToolbarCard"
+              class="card reviews-toolbar-card p-3 p-md-4 mb-4 d-none"
+            >
+              <div class="mb-3">
+                <span class="toolbar-label d-block mb-2">Filter by Stars</span>
+                <div
+                  id="starFilterGroup"
+                  class="filter-pills-wrap"
+                  role="group"
+                  aria-label="Filter reviews by star rating"
+                >
+                  <button
+                    type="button"
+                    class="filter-pill-btn is-active"
+                    data-star="all"
+                    aria-pressed="true"
+                  >
+                    All
+                  </button>
+                  <button
+                    type="button"
+                    class="filter-pill-btn"
+                    data-star="5"
+                    aria-pressed="false"
+                  >
+                    5 &#9733;
+                  </button>
+                  <button
+                    type="button"
+                    class="filter-pill-btn"
+                    data-star="4"
+                    aria-pressed="false"
+                  >
+                    4 &#9733;
+                  </button>
+                  <button
+                    type="button"
+                    class="filter-pill-btn"
+                    data-star="3"
+                    aria-pressed="false"
+                  >
+                    3 &#9733;
+                  </button>
+                  <button
+                    type="button"
+                    class="filter-pill-btn"
+                    data-star="2"
+                    aria-pressed="false"
+                  >
+                    2 &#9733;
+                  </button>
+                  <button
+                    type="button"
+                    class="filter-pill-btn"
+                    data-star="1"
+                    aria-pressed="false"
+                  >
+                    1 &#9733;
+                  </button>
+                </div>
+              </div>
+
+              <div class="row g-3 align-items-end">
+                <div class="col-12 col-md-4">
+                  <label for="itemFilterSelect" class="form-label mb-1"
+                    >Filter by Item</label
+                  >
+                  <select id="itemFilterSelect" class="form-select">
+                    <option value="all">All Bakery Items</option>
+                  </select>
+                </div>
+
+                <div class="col-12 col-md-4">
+                  <label for="reviewSortSelect" class="form-label mb-1"
+                    >Sort By</label
+                  >
+                  <select id="reviewSortSelect" class="form-select">
+                    <option value="newest">Newest</option>
+                    <option value="highest">Highest rating</option>
+                    <option value="lowest">Lowest rating</option>
+                  </select>
+                </div>
+
+                <div class="col-12 col-md-4">
+                  <label for="reviewSearchInput" class="form-label mb-1"
+                    >Search Reviews</label
+                  >
+                  <input
+                    type="search"
+                    id="reviewSearchInput"
+                    class="form-control"
+                    placeholder="Name or comment..."
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+
+              <div
+                class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3 pt-2 border-top"
+              >
+                <p
+                  id="resultsCountText"
+                  class="small fw-bold text-muted-bakery mb-0"
+                  aria-live="polite"
+                >
+                  Showing 0 of 0 reviews
+                </p>
+                <button
+                  type="button"
+                  id="toolbarResetBtn"
+                  class="btn btn-outline-bakery btn-sm d-none"
+                >
+                  Clear filters
+                </button>
+              </div>
+            </div>
+
+            <!-- Empty State when there are zero reviews stored yet -->
+            <div
+              id="noReviewsYetState"
+              class="card empty-reviews-card text-center p-4 p-md-5"
+              role="status"
+              aria-live="polite"
+            >
+              <img
+                src="../images/chocolate-chunk-cookies.svg"
+                alt="The Sweet Oven cookies illustration"
+                class="empty-reviews-img mx-auto mb-3"
+                width="120"
+                height="90"
+              />
+              <h3 class="h4 mb-2">No reviews yet</h3>
+              <p class="text-muted-bakery mb-4">
+                Be the first to share your experience with our freshly baked
+                cakes, brownies, and pastries.
+              </p>
+              <div class="d-flex justify-content-center">
+                <button
+                  type="button"
+                  id="emptyWriteReviewBtn"
+                  class="btn btn-bakery reviews-mobile-full"
+                >
+                  Write a review
+                </button>
+              </div>
+            </div>
+
+            <!-- Empty State when reviews exist, but none match current filters -->
+            <div
+              id="emptyReviewsState"
+              class="card empty-reviews-card text-center p-4 p-md-5 d-none"
+              role="status"
+              aria-live="polite"
+            >
+              <img
+                src="../images/chocolate-chunk-cookies.svg"
+                alt="The Sweet Oven cookies illustration"
+                class="empty-reviews-img mx-auto mb-3"
+                width="120"
+                height="90"
+              />
+              <h3 class="h4 mb-2">No reviews found</h3>
+              <p class="text-muted-bakery mb-4">
+                Try switching star ratings, selecting all items, or clearing
+                your search text.
+              </p>
+              <div class="d-flex justify-content-center">
+                <button
+                  type="button"
+                  id="clearFiltersBtn"
+                  class="btn btn-outline-bakery reviews-mobile-full"
+                >
+                  Clear filters
+                </button>
+              </div>
+            </div>
+
+            <!-- Dynamic Review Cards Container -->
+            <div id="reviewsList" class="reviews-list" aria-live="polite"></div>
+
+            <!-- Pagination: Load 6 more at a time -->
+            <div id="loadMoreWrap" class="text-center mt-4 d-none">
+              <button
+                type="button"
+                id="loadMoreBtn"
+                class="btn btn-outline-bakery reviews-mobile-full"
+              >
+                Load more reviews
+              </button>
+            </div>
+          </section>
+
+          <!-- Right Column (Below List on Mobile): Write / Edit Review Form -->
+          <aside
+            id="reviewFormSection"
+            class="col-12 col-lg-5 order-2"
+            aria-labelledby="reviewFormHeading"
+          >
+            <div class="card review-form-card p-4">
+              <div
+                class="d-flex justify-content-between align-items-start gap-2 mb-2"
+              >
+                <div>
+                  <span class="reviews-eyebrow mb-2">Share Your Taste</span>
+                  <h2 id="reviewFormHeading" class="h4 mb-1">Write a Review</h2>
+                </div>
+                <button
+                  type="button"
+                  id="cancelEditBtn"
+                  class="btn btn-outline-bakery btn-sm d-none"
+                >
+                  Cancel Edit
+                </button>
+              </div>
+
+              <!-- Gate 1: User is not logged in -->
+              <div id="reviewLoginGate" class="review-gate-box d-none">
+                <p class="mb-3 fw-semibold">
+                  Log in to review items you have received
+                </p>
+                <a
+                  href="login.html"
+                  id="loginToReviewBtn"
+                  class="btn btn-bakery w-100"
+                  >Log In</a
+                >
+              </div>
+
+              <!-- Gate 2: User is logged in, but has zero Delivered orders -->
+              <div id="reviewNoOrdersGate" class="review-gate-box d-none">
+                <p class="mb-3 fw-semibold">
+                  You can review an item after your order is delivered. Check My
+                  Orders to confirm receipt
+                </p>
+                <a
+                  href="my-orders.html"
+                  id="myOrdersToReviewBtn"
+                  class="btn btn-bakery w-100"
+                  >My Orders</a
+                >
+              </div>
+
+              <!-- Inline form feedback (validation summary / errors) -->
+              <div
+                id="formFeedback"
+                class="reviews-feedback d-none mb-3"
+                role="alert"
+                aria-live="polite"
+              ></div>
+
+              <form id="reviewForm" class="d-none" novalidate>
+                <div class="mb-3">
+                  <label for="reviewerName" class="form-label"
+                    >Your Name
+                    <span class="text-danger" aria-hidden="true">*</span></label
+                  >
+                  <input
+                    type="text"
+                    id="reviewerName"
+                    class="form-control"
+                    maxlength="40"
+                    autocomplete="name"
+                    readonly
+                    required
+                  />
+                  <div
+                    id="reviewerNameError"
+                    class="field-error-text"
+                    aria-live="polite"
+                  ></div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="reviewerEmail" class="form-label">Email</label>
+                  <input
+                    type="email"
+                    id="reviewerEmail"
+                    class="form-control"
+                    autocomplete="email"
+                    readonly
+                  />
+                  <div
+                    id="reviewerEmailError"
+                    class="field-error-text"
+                    aria-live="polite"
+                  ></div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="reviewItem" class="form-label"
+                    >Ordered Bakery Item
+                    <span class="text-danger" aria-hidden="true">*</span></label
+                  >
+                  <select id="reviewItem" class="form-select" required>
+                    <option value="">Select an item from your orders...</option>
+                  </select>
+                  <div
+                    id="reviewItemError"
+                    class="field-error-text"
+                    aria-live="polite"
+                  ></div>
+                </div>
+
+                <fieldset class="mb-3">
+                  <legend class="form-label d-block">
+                    Star Rating
+                    <span class="text-danger" aria-hidden="true">*</span>
+                  </legend>
+                  <div
+                    id="starRatingGroup"
+                    class="star-rating-selector"
+                    role="radiogroup"
+                    aria-label="Select rating from 1 to 5 stars"
+                  >
+                    <label class="star-option" data-value="1">
+                      <input
+                        type="radio"
+                        name="reviewRating"
+                        value="1"
+                        aria-label="1 star"
+                      />
+                      <span class="star-glyph" aria-hidden="true">&#9733;</span>
+                    </label>
+                    <label class="star-option" data-value="2">
+                      <input
+                        type="radio"
+                        name="reviewRating"
+                        value="2"
+                        aria-label="2 stars"
+                      />
+                      <span class="star-glyph" aria-hidden="true">&#9733;</span>
+                    </label>
+                    <label class="star-option" data-value="3">
+                      <input
+                        type="radio"
+                        name="reviewRating"
+                        value="3"
+                        aria-label="3 stars"
+                      />
+                      <span class="star-glyph" aria-hidden="true">&#9733;</span>
+                    </label>
+                    <label class="star-option" data-value="4">
+                      <input
+                        type="radio"
+                        name="reviewRating"
+                        value="4"
+                        aria-label="4 stars"
+                      />
+                      <span class="star-glyph" aria-hidden="true">&#9733;</span>
+                    </label>
+                    <label class="star-option" data-value="5">
+                      <input
+                        type="radio"
+                        name="reviewRating"
+                        value="5"
+                        aria-label="5 stars"
+                      />
+                      <span class="star-glyph" aria-hidden="true">&#9733;</span>
+                    </label>
+                    <span id="ratingSelectedLabel" class="star-selected-hint"
+                      >No rating chosen</span
+                    >
+                  </div>
+                  <div
+                    id="reviewRatingError"
+                    class="field-error-text"
+                    aria-live="polite"
+                  ></div>
+                </fieldset>
+
+                <div class="mb-3">
+                  <div
+                    class="d-flex justify-content-between align-items-baseline"
+                  >
+                    <label for="reviewComment" class="form-label"
+                      >Your comment
+                      <span class="text-danger" aria-hidden="true"
+                        >*</span
+                      ></label
+                    >
+                    <span
+                      id="commentCharCounter"
+                      class="char-counter"
+                      aria-live="polite"
+                      >0 / 300</span
+                    >
+                  </div>
+                  <textarea
+                    id="reviewComment"
+                    class="form-control"
+                    rows="4"
+                    maxlength="300"
+                    placeholder="Tell us about texture, sweetness, freshness, or delivery (10-300 characters)..."
+                    required
+                  ></textarea>
+                  <div
+                    id="reviewCommentError"
+                    class="field-error-text"
+                    aria-live="polite"
+                  ></div>
+                </div>
+
+                <button
+                  type="submit"
+                  id="reviewSubmitBtn"
+                  class="btn btn-submit-green w-100"
+                >
+                  Submit
+                </button>
+              </form>
+            </div>
+          </aside>
         </div>
       </div>
-    </nav>
-  </header>
+    </main>
 
-  <main id="main-content" class="py-4 py-md-5 reviews-main">
-    <div class="container">
-      <!-- Page Hero / Dynamic Rating Heading & View Actions -->
-      <section class="card reviews-hero-card p-4 p-md-5 mb-4" aria-labelledby="reviewsMainHeading">
-        <div class="row g-4 align-items-center">
-          <div class="col-12 col-lg-7">
-            <span class="reviews-eyebrow mb-2">Customer Feedback</span>
-            <h1 id="reviewsMainHeading" class="mb-2">Customer Reviews</h1>
-            <p id="reviewsHeroSubtitle" class="text-muted-bakery mb-3">
-              No reviews yet. Be the first to share your experience.
-            </p>
-            <div class="reviews-hero-actions" role="group" aria-label="Reviews quick actions">
-              <button type="button" id="showAllReviewsBtn" class="btn btn-bakery reviews-mobile-full">
-                All Reviews
-              </button>
-              <button type="button" id="jumpToWriteBtn" class="btn btn-outline-bakery reviews-mobile-full">
-                Write a review
-              </button>
-            </div>
+    <!-- Delete Confirmation Modal (Vanilla JS, accessible focus trap) -->
+    <div
+      id="deleteReviewModal"
+      class="reviews-modal-backdrop d-none"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="deleteModalTitle"
+      hidden
+    >
+      <div class="reviews-modal-dialog card" role="document">
+        <div class="reviews-modal-header">
+          <div>
+            <span class="reviews-eyebrow mb-1">Confirm Action</span>
+            <h2 id="deleteModalTitle" class="h4 mb-0">Delete Review?</h2>
           </div>
+          <button
+            type="button"
+            id="closeDeleteModalBtn"
+            class="modal-close-btn"
+            aria-label="Close delete confirmation"
+          >
+            &times;
+          </button>
+        </div>
 
-          <!-- Star Distribution Breakdown (rendered dynamically by js/reviews.js) -->
-          <div class="col-12 col-lg-5">
-            <div class="rating-breakdown-box">
-              <div class="d-flex align-items-center justify-content-between mb-2">
-                <h2 class="h5 mb-0">Rating Breakdown</h2>
-                <span id="averageBadge" class="badge badge-pink rounded-pill px-3 py-1 d-none"></span>
-              </div>
-              <div id="ratingBarsContainer" class="rating-bars-list" aria-label="Rating distribution from 5 stars to 1 star"></div>
-            </div>
-          </div>
+        <div class="reviews-modal-body">
+          <p id="deleteModalMessage" class="mb-0"></p>
+        </div>
+
+        <div class="reviews-modal-footer">
+          <button
+            type="button"
+            id="keepReviewBtn"
+            class="btn btn-outline-bakery reviews-mobile-full"
+          >
+            Keep Review
+          </button>
+          <button
+            type="button"
+            id="confirmDeleteReviewBtn"
+            class="btn btn-danger-bakery reviews-mobile-full"
+          >
+            Yes, Delete
+          </button>
         </div>
       </section>
 
@@ -310,103 +857,108 @@
         </aside>
       </div>
     </div>
-  </main>
 
-  <!-- Delete Confirmation Modal (Vanilla JS, accessible focus trap) -->
-  <div id="deleteReviewModal" class="reviews-modal-backdrop d-none" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle" hidden>
-    <div class="reviews-modal-dialog card" role="document">
-      <div class="reviews-modal-header">
-        <div>
-          <span class="reviews-eyebrow mb-1">Confirm Action</span>
-          <h2 id="deleteModalTitle" class="h4 mb-0">Delete Review?</h2>
+    <!-- Duplicate Item Confirmation Modal (Vanilla JS, accessible focus trap) -->
+    <div
+      id="duplicateReviewModal"
+      class="reviews-modal-backdrop d-none"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="duplicateModalTitle"
+      hidden
+    >
+      <div class="reviews-modal-dialog card" role="document">
+        <div class="reviews-modal-header">
+          <div>
+            <span class="reviews-eyebrow mb-1">Existing Review Found</span>
+            <h2 id="duplicateModalTitle" class="h4 mb-0">
+              Update Existing Review?
+            </h2>
+          </div>
+          <button
+            type="button"
+            id="closeDuplicateModalBtn"
+            class="modal-close-btn"
+            aria-label="Close update confirmation"
+          >
+            &times;
+          </button>
         </div>
-        <button type="button" id="closeDeleteModalBtn" class="modal-close-btn" aria-label="Close delete confirmation">
-          &times;
-        </button>
-      </div>
 
-      <div class="reviews-modal-body">
-        <p id="deleteModalMessage" class="mb-0"></p>
-      </div>
+        <div class="reviews-modal-body">
+          <p id="duplicateModalMessage" class="mb-0"></p>
+        </div>
 
-      <div class="reviews-modal-footer">
-        <button type="button" id="keepReviewBtn" class="btn btn-outline-bakery reviews-mobile-full">Keep Review</button>
-        <button type="button" id="confirmDeleteReviewBtn" class="btn btn-danger-bakery reviews-mobile-full">Yes, Delete</button>
+        <div class="reviews-modal-footer">
+          <button
+            type="button"
+            id="cancelDuplicateBtn"
+            class="btn btn-outline-bakery reviews-mobile-full"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            id="confirmUpdateDuplicateBtn"
+            class="btn btn-submit-green reviews-mobile-full"
+          >
+            Update Existing Review
+          </button>
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- Duplicate Item Confirmation Modal (Vanilla JS, accessible focus trap) -->
-  <div id="duplicateReviewModal" class="reviews-modal-backdrop d-none" role="dialog" aria-modal="true" aria-labelledby="duplicateModalTitle" hidden>
-    <div class="reviews-modal-dialog card" role="document">
-      <div class="reviews-modal-header">
-        <div>
-          <span class="reviews-eyebrow mb-1">Existing Review Found</span>
-          <h2 id="duplicateModalTitle" class="h4 mb-0">Update Existing Review?</h2>
-        </div>
-        <button type="button" id="closeDuplicateModalBtn" class="modal-close-btn" aria-label="Close update confirmation">
-          &times;
-        </button>
-      </div>
+    <!-- Shared Footer (pages/ folder version) -->
+    <footer class="site-footer py-5 mt-auto">
+      <div class="container">
+        <div class="row g-4">
+          <!-- Bakery brand & hours -->
+          <div class="col-md-4">
+            <h2 class="footer-heading">The Sweet Oven</h2>
+            <p class="mb-2">
+              Handcrafted weekly bakes, pastries, and custom cakes.
+            </p>
+            <p class="mb-1"><strong>Opening Hours:</strong></p>
+            <p class="mb-1">Mon – Sat: 8:00 AM – 8:00 PM</p>
+            <p class="mb-0">Sunday: 9:00 AM – 5:00 PM</p>
+          </div>
 
-      <div class="reviews-modal-body">
-        <p id="duplicateModalMessage" class="mb-0"></p>
-      </div>
+          <!-- Contact details -->
+          <div class="col-md-4">
+            <h2 class="footer-heading">Contact Us</h2>
+            <p class="mb-2">
+              <strong>Phone:</strong>
+              <a href="tel:+923001234567">+92 300 1234567</a>
+            </p>
+            <p class="mb-0">
+              Fresh pickups &amp; local delivery available daily.
+            </p>
+          </div>
 
-      <div class="reviews-modal-footer">
-        <button type="button" id="cancelDuplicateBtn" class="btn btn-outline-bakery reviews-mobile-full">Cancel</button>
-        <button type="button" id="confirmUpdateDuplicateBtn" class="btn btn-submit-green reviews-mobile-full">Update Existing Review</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Shared Footer (pages/ folder version) -->
-  <footer class="site-footer py-5 mt-auto">
-    <div class="container">
-      <div class="row g-4">
-        <!-- Bakery brand & hours -->
-        <div class="col-md-4">
-          <h2 class="footer-heading">The Sweet Oven</h2>
-          <p class="mb-2">Handcrafted weekly bakes, pastries, and custom cakes.</p>
-          <p class="mb-1"><strong>Opening Hours:</strong></p>
-          <p class="mb-1">Mon – Sat: 8:00 AM – 8:00 PM</p>
-          <p class="mb-0">Sunday: 9:00 AM – 5:00 PM</p>
-        </div>
-
-        <!-- Contact details -->
-        <div class="col-md-4">
-          <h2 class="footer-heading">Contact Us</h2>
-          <p class="mb-2">
-            <strong>Phone:</strong>
-            <a href="tel:+923001234567">+92 300 1234567</a>
-          </p>
-          <p class="mb-0">Fresh pickups &amp; local delivery available daily.</p>
+          <!-- Quick footer links -->
+          <div class="col-md-4">
+            <h2 class="footer-heading">Quick Links</h2>
+            <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+              <li><a href="about.html">About</a></li>
+              <li><a href="contact.html">Contact</a></li>
+              <li><a href="faq.html">FAQ</a></li>
+              <li><a href="reviews.html">Reviews</a></li>
+              <li><a href="my-orders.html">My orders</a></li>
+            </ul>
+          </div>
         </div>
 
-        <!-- Quick footer links -->
-        <div class="col-md-4">
-          <h2 class="footer-heading">Quick Links</h2>
-          <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
-            <li><a href="about.html">About</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="faq.html">FAQ</a></li>
-            <li><a href="reviews.html">Reviews</a></li>
-            <li><a href="my-orders.html">My orders</a></li>
-          </ul>
+        <hr class="footer-divider my-4" />
+
+        <div class="text-center footer-copyright">
+          <small>&copy; 2026 The Sweet Oven. All rights reserved.</small>
         </div>
       </div>
+    </footer>
 
-      <hr class="footer-divider my-4">
-
-      <div class="text-center footer-copyright">
-        <small>&copy; 2026 The Sweet Oven. All rights reserved.</small>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Shared Site Script, Auth Helper, and Page Script -->
-  <script src="../js/main.js"></script>
-  <script src="../js/auth.js"></script>
-  <script src="../js/reviews.js"></script>
-</body>
+    <!-- Shared Site Script, Auth Helper, and Page Script -->
+    <script src="../js/main.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/reviews.js"></script>
+  </body>
 </html>

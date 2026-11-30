@@ -156,7 +156,7 @@
   }
 
   function updateNavCartBadge() {
-    const badge = document.getElementById('navCartBadge');
+    const badge = document.getElementById('navCartCount') || document.getElementById('navCartBadge');
     if (!badge) return;
     const cart = readStorage(STORAGE_KEYS.CART, []);
     const totalQty = Array.isArray(cart)
@@ -628,8 +628,12 @@
             safeCart.push({
               id: entry.item.id,
               name: entry.item.name,
+              category: 'Party Order',
+              weight: 'Party Portion',
               price: entry.item.pricePerUnit,
               quantity: entry.units,
+              image: '../images/chocolate-fudge-cake.svg',
+              alt: entry.item.name,
               type: 'party-estimate'
             });
           }
