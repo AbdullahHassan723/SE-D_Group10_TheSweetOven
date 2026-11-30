@@ -1,0 +1,31 @@
+
+--- USER_EXPLICIT - USER_INPUT ---
+<USER_REQUEST>
+refine my current pages and made them more accurate . Don't add any new features
+keep my same file structure and components namez,do not rename fileimprove the quality of font color,padding and margins,make it fully responsive for mobile as well as for laptops,replcae dummy text with real bakery conteny
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-29T12:50:20+05:00.
+</ADDITIONAL_METADATA>
+<USER_SETTINGS_CHANGE>
+The user changed setting `Model Selection` from None to Gemini 3.8 Flash (Medium). No need to comment on this change if the user doesn't ask about it. If reporting what model you are, please use a human readable name instead of the exact string.
+</USER_SETTINGS_CHANGE>
+
+--- USER_EXPLICIT - USER_INPUT ---
+<USER_REQUEST>
+───────────────────────────────────────────────────────────
+> refine my current pages and made them more accurate . Don't
+  add any new features
+  keep my same file structure and components namez,do not
+  rename fileimprove the quality of font color,padding and
+  margins,make it fully responsive for mobile as well as for
+  laptops,replcae dummy text with real bakery content 
+donot invent new designs
+also don't do anychanges in the pages of other members
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-29T12:51:38+05:00.
+</ADDITIONAL_METADATA>
+<USER_SETTINGS_CHANGE>
+The user changed setting `Model Selection` from Gemini 3.8 Flash (Medium) to Gemini 3.8 Flash (Low). No need to comment on this change if the user doesn't ask about it. If reporting what model you are, please use a human readable name instead of the exact string.
+</USER_SETTINGS_CHANGE>

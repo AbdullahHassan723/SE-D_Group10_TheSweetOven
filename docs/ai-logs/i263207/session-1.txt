@@ -1,0 +1,23 @@
+I said: I am building [Offers, Party Calculator, FAQ] for "The Sweet Oven", a home bakery website
+(group project, theme: Home bakery). The repository is already set up.
+Read the project folder first and tell me what exists.
+
+Rules:
+* Use only HTML5, CSS3 and vanilla JavaScript. Bootstrap:yes, Use Bootstrap 5 via CDN for CSS only. Do not use Bootstrap's JavaScript. Write all interactions in vanilla JavaScript.,  No other frameworks, no jQuery.
+* Use the existing shared files: css/style.css, and the shared header and footer from the shared layer. Do not edit other members' pages or the shared CSS. Put my page styles in css/[my-page].css.
+* File names must be exactly: [Offers, Party Calculator, FAQ].
+* Put JavaScript in js/, images in images/. Use relative links only.
+* Use semantic tags (header, nav, main, footer), alt text on every image, labels on every form field.
+* Realistic content only: real item names and prices in PKR. No lorem ipsum.
+* Page content must be generated from JavaScript data (arrays in js/) wherever it is a list.
+* Handle edge cases: empty states, invalid input, no results.
+* Save state with localStorage where it should survive a reload.
+* Responsive: desktop and mobile, a hamburger menu on small screens.
+* Colours: cream #FFF8EE, brown #4A2C1D, caramel #B5601E, pink #F3B6C0.
+Antigravity replied: I am currently unable to inspect the **"The Sweet Oven"** project repository because the active workspace is set to `C:\WINDOWS\system32`, not your project folder.
+
+Here is what I checked:
+- In `C:\WINDOWS\system32`, none of `css`, `js`, `images`, `index.html`, or `.git` exist.
+- Attempting to inspect `C:\Users\Maryam\Desktop`, `C:\Users\Maryam\Documents`, and `C:\Users\Maryam\Downloads` returned `Access is denied` because access is restricted outside the active workspace.
+
+Please open the **"The Sweet Oven"** repository folder as your workspace (or share its path and add it to the workspace) so I can read the existing files, inspect `css/style.css` and the shared header/footer, and report what is already set up before we build the **Offers**, **Party Calculator**, and **FAQ** pages.
